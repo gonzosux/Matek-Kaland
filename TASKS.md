@@ -18,7 +18,7 @@
 - [x] Egységtesztek, böngészős smoke teszt, offline és mentési teszt
 - [x] Telepítési útmutató és képernyőképek
 - [x] Hiányzó grafikák részletes listája
-- [ ] CI build ellenőrzése a GitHub Actions felületén
+- [x] [CI build, böngészős tesztek és Pages-csomag](https://github.com/gonzosux/Matek-Kaland/actions/runs/49623318371)
 - [ ] Valós iPad teszt a projektgazdával
 
 ## Kreatív – következő fázisok
