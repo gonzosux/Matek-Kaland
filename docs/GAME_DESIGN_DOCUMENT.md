@@ -61,6 +61,7 @@ A **Varázsvölgy** a teljes világ; a **varázsfalu** a központi lakott terül
 flowchart TD
  V[Varázsfalu és saját házikó] --- H[Varázshíd]
  V --- T[Tövis építőműhelye]
+ T --- O[Öreg malom]
  V --- S[Szivárványliget]
  H --- M[Mogyoró csodakertje]
  V --- F[Furfang felfedezőműhelye]
@@ -89,7 +90,7 @@ flowchart TD
 | Csillagvizsgáló | Csillagok, távcső, nyugodt égbolt | Minták, számsorok, megfigyelés |
 | Elveszett kastély | Színesen helyreállítható mesekastély | Záró együttműködés és új szabad építőhely |
 
-A helyszínek először kisméretű, külön betölthető jelenetek lehetnek. Nem kötelező egyetlen óriási folyamatos térképet megvalósítani. Térképen nagy ikonok és feliratok; nyitott, választható út, ismert de ködös hely. A köd nem sötét büntetés; lágy, színesen feloldódó fátyol. Már felfedezett hely nem záródhat vissza. Egyértelmű navigáció és hazatérés gomb.
+A térképi összeköttetés nem azonos a küldetés előfeltételével; az öreg malom Tövis műhelye felől a 4. fejezetben elérhető, az erdei út felől később. A saját házikó kezdetben látogatható, a szabad építési funkció a történetben később nyílik meg. A helyszínek először kisméretű, külön betölthető jelenetek lehetnek. Nem kötelező egyetlen óriási folyamatos térképet megvalósítani. Térképen nagy ikonok és feliratok; nyitott, választható út, ismert de ködös hely. A köd nem sötét büntetés; lágy, színesen feloldódó fátyol. Már felfedezett hely nem záródhat vissza. Egyértelmű navigáció és hazatérés gomb.
 
 ## 5. Történet és a szivárvány hét fejezete
 
@@ -137,7 +138,7 @@ Javasolt azonosítók. A főút (M) felold új helyet vagy történeti mérföld
 | garden.share O | Mindenkinek jusson! | garden.bed | igazságos szétosztás, 12 : 4 | pad vagy kerítés |
 | garden.butterfly O | Pillangók kertje | garden.bed | vegyes, mintázat | pillangódísz |
 | garden.finish M | Kert megnyitása | garden.bed | választható szintű szemléletes feladat | narancs, új kerti terület |
-| village.home M | Első otthoni építkezés | garden.finish | darabszám, tárgyelhelyezés | saját telek |
+| village.home M | Első otthoni építkezés | garden.finish | darabszám, tárgyelhelyezés | a kezdő telek építési funkciója |
 | village.party M | Kerti ünnep | village.home | asztalok, díszek számlálása | sárga, közös ünnep |
 | workshop.plan M | Tövis terve | village.party | hiányzó anyag, sorrend | műhely |
 | workshop.mill M | Öreg malom titka | workshop.plan | alkatrészek, egyenlő csoport | malom, zöld |
