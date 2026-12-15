@@ -3,7 +3,8 @@
 ## Előkészítés
 - [x] Projektcél, név, művészeti irány meghatározása
 - [x] Fő dokumentumok, első Codex feladat előkészítése
-- [ ] Eredeti jóváhagyott második logó és korábbi látványtervek hozzáadása az assets/concepts mappához
+- [x] Jóváhagyott második logó grafikai részének hozzáadása az assets/concepts/approved-branding.png útvonalhoz
+- [ ] Korábbi játék-látványtervek hozzáadása másodlagos referenciaként
 - [ ] Referenciaképek ellenőrzése és jóváhagyott karakterlapok
 - [ ] Licenc- és forrásjegyzék véglegesítése
 
