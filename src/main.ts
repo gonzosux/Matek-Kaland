@@ -1,6 +1,8 @@
+import { version } from '../package.json'
+import { monitorOffline } from './offline'
 import { cast, type Character } from './art'
 import { mission } from './math'
-import { progress } from './save'
+import { key, progress } from './save'
 import { start, Village } from './village'
 
 const get = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -14,6 +16,7 @@ const go = get('go')
 const hint = get('hint')
 const answers = get('answers')
 
+for (const label of document.querySelectorAll('.version')) label.textContent = 'v' + version
 motion.checked = matchMedia('(prefers-reduced-motion: reduce)').matches
 motion.onchange = () => document.body.classList.toggle('still', motion.checked)
 document.body.classList.toggle('still', motion.checked)
@@ -71,7 +74,22 @@ const scene = new Village(() => {
     get(id).hidden = false
     get(id).onclick = () => visit(id)
   }
+  saved.refresh()
   village()
+  function syncProgress() {
+    const previous = saved.step
+    saved.refresh()
+    get('warning').textContent = saved.warning
+    if (saved.step === previous) return
+    task.close()
+    village()
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === key) syncProgress()
+  })
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncProgress()
+  })
 })
 start(scene)
 site.onclick = begin
@@ -127,6 +145,11 @@ function showTask(step: 0 | 1, practice: boolean, variation: number) {
       }
       if (!practice) saved.complete(step)
       get('warning').textContent = saved.warning
+      if (!practice && step === 0 && saved.step === 2) {
+        task.close()
+        village()
+        return
+      }
       if (step === 0) {
         formula.textContent = expression(answer)
         hint.textContent = 'Ügyes vagy! Minden deszka megvan!'
@@ -158,9 +181,4 @@ task.addEventListener('close', () => {
   if (saved.step !== 2) village()
 })
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js', { scope: './' })
-    .then(() => navigator.serviceWorker.ready)
-    .then(() => { get('offline').textContent = 'A játék internet nélkül is elérhető ezen az eszközön.' })
-    .catch(() => { get('offline').textContent = 'Most csak internetkapcsolattal tudsz játszani.' })
-}
+monitorOffline(get('offline'))

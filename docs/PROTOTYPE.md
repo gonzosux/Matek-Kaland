@@ -11,6 +11,7 @@ npm test
 npm run build
 npx playwright install --with-deps chromium webkit
 npm run test:e2e
+npm run profile
 npm run preview -- --base /Matek-Kaland/
 ```
 
@@ -18,26 +19,18 @@ A Playwright saját helyi szervert indít a 4173-as porton a teszt idejére. A k
 
 ## Működés
 
-- A Phaser 3 Canvas a 1448 × 1086 méretű falut, a díszleteket, négy falubeli szereplőt és a híd három állapotát rajzolja, 30 fps célértékkel. Fekvő 4:3-ban a teljes kép látható. Szélesebb kijelzőn a felső és alsó szélekből levágunk. A kezelőszervek HTML-gombok, legalább 44 CSS képpontos érintési területtel. A fogaskerékkel csökkenthető a mozgás az aktuális játék idejére.
+- A Phaser 3 Canvas a 1448 × 1086 méretű falut, a díszleteket, négy falubeli szereplőt és a híd három állapotát rajzolja, animáció közben 30 fps célértékkel. Álló jelenetnél az utolsó kép marad a vásznon. Fekvő 4:3-ban a teljes kép látható. Szélesebb kijelzőn a felső és alsó szélekből levágunk. A kezelőszervek HTML-gombok, legalább 44 CSS képpontos érintési területtel. A fogaskerékkel csökkenthető a mozgás az aktuális játék idejére.
 - A TypeScript feladatgenerátor a 0–20 tartományban működik. A két történetbeli példa 12 + ? = 20 és 14 − 6 = ?. Téves válasz után biztatás, kiemelés, majd megoldás és hasonló feladat következik. A gyakorlás más számokkal indul.
 - A helyi mentés kulcsa `matekaland.bridge`. A séma első változatában a `step` értéke 0 induláskor, 1 az első megoldás után, 2 a kész híd és az egyetlen jutalomcsillag esetén. Hibás adatot a következő helyes válasz javít. Újabb séma esetén a játék védi a mentést. Tiltott tárhelynél magyar figyelmeztetés jelenik meg. Az iOS törölheti a helyi adatokat, nincs felhőmentés.
 - A Vite Safari 17-re fordít. A build után a `scripts/cache.mjs` a fájlok tartalma és a service worker alapján készít verziózott gyorsítótárat. Új verzió a régi lapok bezárása után lép életbe. A mentés külön marad. A játék futás közben nem igényel külső szolgáltatást, hangot vagy bejelentkezést.
 
 ## GitHub Pages és iPad
 
-A GitHub Actions ellenőrzi a kódot, majd a `dist` könyvtárat Pages-csomagként adja át. Nincs automatikus közzététel. Jóváhagyás után a GitHub Pages beállításában a GitHub Actions forrás és egy külön engedélyezett telepítési lépés használható. Más statikus HTTPS-kiszolgálón a `dist` teljes tartalma azonos alkönyvtárba kerüljön a `sw.js` fájllal együtt. Az útvonal végén legyen perjel.
+A [kézi kiadás és az eszközpróba](HTTPS_TEST.md) külön útmutatóban található. A GitHub Actions a tesztelt `dist` könyvtárat Pages-csomagként adja át. A közzététel külön kézi indításhoz és a jóváhagyott főági commit azonosítójához kötött.
 
 A helyi előnézet saját gépen a `http://localhost:4173/Matek-Kaland/` címen érhető el. iPadre telepítéshez használj HTTPS-címet. A hálózati IP-címen kiszolgált sima HTTP nem elegendő a service workerhez.
 
-### Fizikai próba – függőben
-
-1. iPad Pro 12,9″, 2. generáció, iPadOS 17 alatt nyisd meg a jóváhagyott HTTPS-címet Safariban. Válaszd a Megosztás → Főképernyőhöz adás lehetőséget.
-2. A főképernyőről indítsd el online. A fogaskerék alatt várd meg az „A játék internet nélkül is elérhető ezen az eszközön.” jelzést. A Safari és a telepített alkalmazás tárhelye eltérhet.
-3. Ellenőrizd a fekvő elrendezést, az elforgatási útmutatót, a tündért és a nyuszit. Téves válaszok után ellenőrizd a tippeket. Az első jó válasz után zárd be és nyisd meg újra a játékot.
-4. Fejezd be a hídépítést. Repülő üzemmódban, kikapcsolt Wi-Fi mellett nyisd meg újra az ikonnal. Ellenőrizd a hidat és az egy csillagot gyakorlás után is.
-5. Jegyezd fel az iPadOS-verziót, a képfrissítés folyamatosságát és az esetleges érintési, újraindítási vagy tárhelyhibákat. Valós eszközön még nincs teljesítménymérés.
-
-A [v0.2 HTTPS-terv](HTTPS_TEST.md) az androidos telepítést és a visszaállítást is leírja.
+A [v0.2.1 mérési beszámoló](DEVICE_V0_2_1.md) tartalmazza a környezetet, az eredményeket és a fizikai próba nyitott kérdéseit.
 
 ## A v0.1 helyi tesztjegyzőkönyve
 

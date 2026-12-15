@@ -87,3 +87,34 @@ test('blocked storage and quota failures still allow play', () => {
     assert.equal(game.warning, unavailable)
   }
 })
+
+test('all legacy steps survive refresh and a newer version in another tab stays protected', () => {
+  for (const step of [0, 1, 2]) {
+    const raw = JSON.stringify({ version: 1, step })
+    const storage = memory(raw)
+    const game = progress(storage)
+    assert.equal(game.step, step)
+    assert.equal(storage().getItem(key), raw)
+    storage().setItem(key, '{"version":3,"step":1}')
+    game.refresh()
+    game.complete(1)
+    assert.match(game.warning, /Újabb/)
+    assert.equal(storage().getItem(key), '{"version":3,"step":1}')
+  }
+})
+
+test('temporary read failure prevents blind writes but the next save can recover', () => {
+  const storage = memory()
+  let denied = true
+  const game = progress(() => {
+    if (denied) throw Error('blocked')
+    return storage()
+  })
+  game.complete(0)
+  assert.equal(game.warning, unavailable)
+  assert.equal(storage().getItem(key), null)
+  denied = false
+  game.complete(1)
+  assert.equal(game.warning, '')
+  assert.equal(progress(storage).step, 2)
+})

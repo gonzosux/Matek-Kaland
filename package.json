@@ -1,7 +1,7 @@
 {
   "name": "matekaland",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {
@@ -10,6 +10,7 @@
     "test": "node --test --test-isolation=none tests/*.test.ts",
     "build": "vite build && node scripts/cache.mjs",
     "preview": "vite preview",
+    "profile": "node scripts/profile.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

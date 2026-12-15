@@ -38,3 +38,13 @@
 - [x] Friss képernyőképek, beszámoló és HTTPS-telepítési terv
 - [ ] A projektgazda jóváhagyása a játékbeli grafikákra
 - [ ] HTTPS-próba fizikai iPaden és Androidon
+
+## 0.2.1 – technikai stabilizálás és eszközpróba
+
+- [x] Verziószám a Beállításokban, álló jelenet rajzolásának szüneteltetése
+- [x] Helyi teljesítménymérés és kijelzőpróbák Chromium és WebKit alatt
+- [x] Részmentés, korábbi mentési séma, több ablak és offline fájlpótlás ellenőrzése
+- [x] Tiszta telepítés, típusellenőrzés, 8 egységteszt, build és 26 böngészőteszt
+- [x] Kézi Pages-folyamat előkészítése, statikus ellenőrzés és [telepítési útmutató](docs/HTTPS_TEST.md)
+- [ ] Projektgazdai jóváhagyás, kézi kiadás és a HTTPS-cím ellenőrzése
+- [ ] Fizikai iPad Pro 12,9″ (2. gen., iPadOS 17) és Android Chrome próbája, böngészőből és ikonról
