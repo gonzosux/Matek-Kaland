@@ -5,7 +5,7 @@ Egy eredeti, magyar nyelvű, másodikos (kb. 7–8 éves) gyerekeknek szóló é
 
 ## Elfogadott alapelvek
 - A név minden felületen MateKaland, nagy K-val.
-- Az eredeti jóváhagyott második logó és a korábbi látványtervek jelentik a kötelező művészeti etalont. Lásd docs/VISUAL_GUIDE.md.
+- A jóváhagyott második logó és az öt hivatalos karakterlap együtt adják a kötelező művészeti referenciát. Lásd docs/VISUAL_GUIDE.md.
 - Saját, színes rajzfilmes meseország; építés és dekorálás öröme, nem Minecraft-szerű blokkgrafika, nem más játék karaktereinek másolata.
 - A faluban házak, utak, híd, patak, színes fák, virágok, állatok; új területek varázsköd mögött. A játékos maga választ helyet és dekorációt.
 - Magyar feliratok, magyar karakterhangok, nagy érintési célpontok. Az audio kikapcsolható, minden hangos információ olvasható.

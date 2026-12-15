@@ -5,7 +5,7 @@
 - [x] Fő dokumentumok, első Codex feladat előkészítése
 - [x] Jóváhagyott második logó grafikai részének hozzáadása az assets/concepts/approved-branding.png útvonalhoz
 - [ ] Korábbi játék-látványtervek hozzáadása másodlagos referenciaként
-- [ ] Referenciaképek ellenőrzése és jóváhagyott karakterlapok
+- [x] Referenciaképek ellenőrzése és jóváhagyott karakterlapok
 - [ ] Licenc- és forrásjegyzék véglegesítése
 
 ## Codex – 0.1
@@ -22,9 +22,19 @@
 - [ ] Valós iPad teszt a projektgazdával
 
 ## Kreatív – következő fázisok
-- [ ] Egységes karakterlapok (kislány, tündér, süni, nyuszi, róka)
+- [x] Egységes karakterlapok (kislány, tündér, süni, nyuszi, róka)
 - [ ] Cserélhető ház, fa, virág, út, híd és tájelemek
 - [ ] Küldetésgráf, varázsköd, másodikos feladatbank, segítségrendszer
 - [ ] Magyar szövegkönyv, hangulatcímkék, hangpróbák
 - [ ] Voice Studio kötegelt generátor – csak későbbi fázisban
 - [ ] Játékos teszt és visszajelzés; nincs fizetős művelet külön jóváhagyás nélkül
+
+## 0.2 – a hídépítés vizuális prototípusa
+
+- [x] Az öt karakterlap és a logó vizuális összevetése
+- [x] Hét különálló karaktergrafika és összehasonlító előnézet
+- [x] Külön épületek, növények, szereplők, feladattárgyak és három építési állapot
+- [x] A v0.1 részmentésének folytatása és offline működés Chromium és WebKit alatt
+- [x] Friss képernyőképek, beszámoló és HTTPS-telepítési terv
+- [ ] A projektgazda jóváhagyása a játékbeli grafikákra
+- [ ] HTTPS-próba fizikai iPaden és Androidon

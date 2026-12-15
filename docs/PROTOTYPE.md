@@ -18,7 +18,7 @@ A Playwright saját helyi szervert indít a 4173-as porton a teszt idejére. A k
 
 ## Működés
 
-- A Phaser 3 Canvas a 1448 × 1086 méretű falut, Mogyorót, a hidat és az építési animációt rajzolja, 30 fps célértékkel. Fekvő 4:3-ban a teljes kép látható. Szélesebb kijelzőn a felső és alsó szélekből levágunk. A kezelőszervek HTML-gombok, legalább 44 CSS képpontos érintési területtel. A fogaskerékkel csökkenthető a mozgás az aktuális játék idejére.
+- A Phaser 3 Canvas a 1448 × 1086 méretű falut, a díszleteket, négy falubeli szereplőt és a híd három állapotát rajzolja, 30 fps célértékkel. Fekvő 4:3-ban a teljes kép látható. Szélesebb kijelzőn a felső és alsó szélekből levágunk. A kezelőszervek HTML-gombok, legalább 44 CSS képpontos érintési területtel. A fogaskerékkel csökkenthető a mozgás az aktuális játék idejére.
 - A TypeScript feladatgenerátor a 0–20 tartományban működik. A két történetbeli példa 12 + ? = 20 és 14 − 6 = ?. Téves válasz után biztatás, kiemelés, majd megoldás és hasonló feladat következik. A gyakorlás más számokkal indul.
 - A helyi mentés kulcsa `matekaland.bridge`. A séma első változatában a `step` értéke 0 induláskor, 1 az első megoldás után, 2 a kész híd és az egyetlen jutalomcsillag esetén. Hibás adatot a következő helyes válasz javít. Újabb séma esetén a játék védi a mentést. Tiltott tárhelynél magyar figyelmeztetés jelenik meg. Az iOS törölheti a helyi adatokat, nincs felhőmentés.
 - A Vite Safari 17-re fordít. A build után a `scripts/cache.mjs` a fájlok tartalma és a service worker alapján készít verziózott gyorsítótárat. Új verzió a régi lapok bezárása után lép életbe. A mentés külön marad. A játék futás közben nem igényel külső szolgáltatást, hangot vagy bejelentkezést.
@@ -37,7 +37,11 @@ A helyi előnézet saját gépen a `http://localhost:4173/Matek-Kaland/` címen 
 4. Fejezd be a hídépítést. Repülő üzemmódban, kikapcsolt Wi-Fi mellett nyisd meg újra az ikonnal. Ellenőrizd a hidat és az egy csillagot gyakorlás után is.
 5. Jegyezd fel az iPadOS-verziót, a képfrissítés folyamatosságát és az esetleges érintési, újraindítási vagy tárhelyhibákat. Valós eszközön még nincs teljesítménymérés.
 
-## Helyi tesztjegyzőkönyv
+A [v0.2 HTTPS-terv](HTTPS_TEST.md) az androidos telepítést és a visszaállítást is leírja.
+
+## A v0.1 helyi tesztjegyzőkönyve
+
+A v0.2 ellenőrzéseit a [vizuális beszámoló](VISUAL_V0_2.md) tartalmazza.
 
 A tiszta npm-telepítés, a típusellenőrzés, mind a hat egységteszt és a build sikerült Node.js 24 alatt. A Vite méretfigyelmeztetést adott a Phaserrel együtt körülbelül 1,20 MB-os JavaScript-fájlra (gzip használatával kb. 322 kB).
 

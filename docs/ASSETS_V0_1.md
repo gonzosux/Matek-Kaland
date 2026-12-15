@@ -1,8 +1,8 @@
 # MateKaland – a végleges grafika gyártási listája
 
-Az egyetlen jóváhagyott vizuális referencia az [eredeti logókép](../assets/concepts/approved-branding.png). A 0.1 képernyőképei az elrendezést mutatják. A karaktereket, arányokat és színeket a jóváhagyott képhez kell visszamérni. A korábbi falu-, völgy-, almás és nyuszis látványtervek, a réteges eredetik és a jóváhagyott karakterlapok még hiányoznak.
+A [logókép](../assets/concepts/approved-branding.png) mellett már mind az [öt jóváhagyott karakterlap](../assets/characters/reference-sheets/) rendelkezésre áll. Ezek 1448 × 1086 képpontos eredeti PNG-k. Az alábbi v0.1 leltár történeti állapot. A [v0.2 leltár](VISUAL_V0_2.md) ismerteti az új rétegeket, szereplőket és a külön jóváhagyásra váró exportokat. A korábbi falu-, völgy-, almás és nyuszis látványtervek és a réteges mesterek még hiányoznak.
 
-## Mi van most a játékban?
+## A v0.1 játékcsomag tartalma
 
 | Fájl | Méret képpontban | Eredet és státusz |
 | --- | --- | --- |
@@ -23,8 +23,8 @@ Az alábbiak javasolt exportméretek képpontban, a 1448 × 1086 logikai játék
 
 | Elem | Javasolt méret | Nézetek, állapotok, külön rétegek |
 | --- | --- | --- |
-| Szivárványtündér | 768 × 768 / póz | Balra mutató, szemből és jobbra forduló háromnegyedes nézet. Szőke konty, rózsaszín virágok, hegyes fül, levélruha, áttetsző kék-lila szárny. Üdvözöl, kérdez, bátorít, magyaráz, örül, pihen. Pislogás, szárny és száj külön. |
-| Mogyoró | 640 × 640 / póz | Ülő nyuszi balra, szemből és jobbra fordulva. A referencia világos bundája, füle és pofija. Köszön, figyel, kínál, számol, örül, pihen. Külön fül-, szem- és szájállások. |
+| Szivárványtündér | 768 × 768 / póz | Balra mutató, szemből és jobbra forduló háromnegyedes nézet. Barna konty, fehér virág, hegyes fül, krémszínű ruha, zöld köpeny, világos mintás szárny. Üdvözöl, kérdez, bátorít, magyaráz, örül, pihen. Pislogás, szárny és száj külön. |
+| Mogyoró | 640 × 640 / póz | Ülő nyuszi balra, szemből és jobbra fordulva. Mézbarna bunda, krémszínű pofi, vörös kendő, zöld hátizsák. Köszön, figyel, kínál, számol, örül, pihen. Külön fül-, szem- és szájállások. |
 | Kosár | 320 × 240 | Üres, félig telt, tele. Külön elülső perem és fogantyú az almák takarásához. |
 | Távoli völgy | 2896 × 2172 | Ég és felhők, dombok, kastély, malom és távoli házak külön rétegen. Szöveg, szereplő és kezelőfelület nélkül. |
 | Tisztás és ösvény | 2896 × 2172, útrészek 512 × 512 | Tiszta talaj, külön egyenes, íves és végelem. Az ösvények vízszintesen érjenek a híd két végéhez. |
@@ -39,6 +39,6 @@ Az alábbiak javasolt exportméretek képpontban, a 1448 × 1086 logikai játék
 
 ## Következő fejezetekhez
 
-- Kislány, süni, róka egyenként 1024 × 1024 képpontos modellnézetekkel. Elöl, oldalról, hátul, két háromnegyedes nézetből, hat arckifejezés, pihenés, járás és beszéd. A kislánynál a barna haj, virág, rózsaszín ruha és hátizsák a referencia szerint.
+- A kislány, süni és róka kész lapjai alapján később javasolt exportonként 1024 × 1024 képpontos mestereket készíteni. Elöl, oldalról, hátul, két háromnegyedes nézetből, hat arckifejezés, pihenés, járás és beszéd. A kislánynál barna haj, sárga sapka, narancsvörös kabát, farmer, bakancs és zöld hátizsák.
 - Varázsköd 1024 × 1024 méretű egymásba illő szélekkel, felfedő maszk, útelágazások és elhelyezhető díszek 256 × 256 képponttól.
 - Minden animációhoz azonos rögzítési pont, képkockasorrend, időzítés, ismétlési pont és nyugalmi képkocka a csökkentett mozgáshoz. Jóváhagyás után készülhet a textúraatlasz.
