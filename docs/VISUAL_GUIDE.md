@@ -1,6 +1,6 @@
 # Művészeti irány – kötelező referencia
 
-A projektgazda által jóváhagyott MÁSODIK MateKaland-logó (nagy K-val) az elsődleges vizuális etalon. Eredeti fájlnév: a_vibrant_colorful_cartoon_game_project_branding.png. Helye a repóban: assets/concepts/approved-branding.png (feltöltendő). A korábbi falusi, almás és nyuszis látványtervek másodlagos referenciák. A vizuális követelmények nem helyettesítik a képfájlt.
+A projektgazda által jóváhagyott MÁSODIK MateKaland-logó (nagy K-val) az elsődleges vizuális etalon. Eredeti fájlnév: a_vibrant_colorful_cartoon_game_project_branding.png. Helye a repóban: assets/concepts/approved-branding.png (feltöltve; a jóváhagyott kép alsó dokumentációs része levágva). A korábbi falusi, almás és nyuszis látványtervek másodlagos referenciák. A vizuális követelmények nem helyettesítik a képfájlt.
 
 ## Stílus
 Gazdagon részletezett, meleg, kézzel rajzolt hatású 2D mesefilmvilág, puha ívek, kedves arckifejezések, színes természet, festői fények és egyértelmű sziluettek. A kislány, tündér, süni, nyuszi és róka konkrét megjelenését az elfogadott kép alapján kell megtartani; ne tervezzük őket újra. Házikók, virágok, fák, utak, patak, hidak és dekorációk illeszkedjenek hozzá. Kerülendő: pixel art, Minecraft-kockák, általános emoji-grafika, steril flat design, fotórealizmus, más franchise felismerhető másolata.
