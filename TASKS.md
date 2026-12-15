@@ -9,14 +9,16 @@
 - [ ] Licenc- és forrásjegyzék véglegesítése
 
 ## Codex – 0.1
-- [ ] TypeScript + Vite + Phaser 3 projekt, lockfile, build/test parancsok
-- [ ] PWA manifest, offline cache, Pages kompatibilis relatív útvonalak
-- [ ] Magyar feliratok, érintés és egér, fekvő nézet
-- [ ] Egy falu jelenet patakkal és hídhellyel, egy vezető karakter
-- [ ] Két feladattípus, szemléletes segítség, helyes válasz kezelése
-- [ ] Jutalom, híd felépítése, újratöltés után tartós állapot
-- [ ] Egységtesztek, böngészős smoke teszt, offline és mentési teszt
-- [ ] CI build, telepítési útmutató, képernyőképek
+- [x] TypeScript + Vite + Phaser 3 projekt, lockfile, build/test parancsok
+- [x] PWA manifest, offline cache, Pages kompatibilis relatív útvonalak
+- [x] Magyar feliratok, érintés és egér, fekvő nézet
+- [x] Egy falu jelenet patakkal és hídhellyel, egy vezető karakter
+- [x] Két feladattípus, szemléletes segítség, helyes válasz kezelése
+- [x] Jutalom, híd felépítése, újratöltés után tartós állapot
+- [x] Egységtesztek, böngészős smoke teszt, offline és mentési teszt
+- [x] Telepítési útmutató és képernyőképek
+- [x] Hiányzó grafikák részletes listája
+- [ ] CI build ellenőrzése a GitHub Actions felületén
 - [ ] Valós iPad teszt a projektgazdával
 
 ## Kreatív – következő fázisok
