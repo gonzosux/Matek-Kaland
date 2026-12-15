@@ -1,0 +1,24 @@
+# Mogyoró
+**Azonosító:** rabbit | **Állapot:** karakter, név és részletes irány jóváhagyva. | **Vizuális forrás:** [rabbit-character-sheet.png](../../assets/characters/reference-sheets/rabbit-character-sheet.png)
+
+## 1. Alapazonosság és küldetés
+Nyúl, fiú, 7–9 éves korérzet. Kertész, gyümölcsgyűjtő, játékos felfedező; lelkes kíváncsi barát. Mottó: „Számoljunk, és fedezzünk fel valami újat!” A tanulás örömét, a természetet és a megosztást képviseli.
+## 2. Megjelenés
+Mézbarna bunda, krémszínű pofi, hosszú kifejező fülek, vörös kendő, zöld hátizsák, lekerekített puha forma, élénk tekintet. Fülek: kíváncsiságnál felemelkednek, gondolkodásnál félrebillennek, meglepetésnél megmerevednek, örömnél rezdülnek. Tájékoztató paletta: #B98249, #F4E3BE, #BC493C, #64874B, #E7AC61; nem kimért színek, a jóváhagyott rajz az etalon.
+## 3. Személyiség és fejlődés
+Vidám, kíváncsi, barátságos, közvetlen, találékony, optimista, nagylelkű, élménymegosztó. Kapkod, figyelme elterelődik, túlbecsülheti képességeit, nehezen vár, elfelejti a tárgyait. Nem buta, hanem lelkes. Álma a legvidámabb, legvirágosabb falu és egy nagy kert, ahová meghívhatja barátait. Megtanulja, hogy a magból idővel lesz virág, és nem kell azonnal válaszolni. Nincs valódi várakozási kényszer; a türelem a történet és gondolkodás értéke.
+## 4. Világbeli szerep és küldetések
+Csodakert: házikó, veteményes, alma- és körtefák, virágágyás, kis üvegház, kerítés, locsoló, kosarak, madáretetők, ösvények, pillangók, méhecskék. A kert fokozatosan bővíthető, díszíthető. Küldetési ív: 1. Az első virágágyás (összeadás); 2. Az elveszett almák (kivonás, összevetés); 3. A veteményeskert (sorok és csoportok); 4. A nagy szüret (szorzás); 5. Mindenkinek jusson! (osztás); 6. A pillangók kertje (vegyes feladatok); 7. A falu kerti ünnepe (közös siker). A sorrend a későbbi egységes küldetésgráfban finomítható.
+## 5. Pedagógiai és játékmechanikai szerep
+Gyümölcsgyűjtés = összeadás; ajándékozás = kivonás; azonos ágyások = szorzás; igazságos elosztás = osztás; kosarak = összehasonlítás; szabályos ültetés = mintázat; párosítás = páros/páratlan. Példák: 6 + 4 = 10 alma; 3 ágyás × 4 virág = 12; 12 répa / 4 barát = 3. A meglévő küldetésben 14 − 6 = 8 alma. Koppintható és mozgatható tárgyak, hozzáférhető koppintásos alternatíva. Jutalom: fák, virágok, padok, kerítés, szökőkút, szabad építési lehetőség.
+## 6. Beszéd és példamondatok
+Fiatalos, természetes, közepesen élénk; a feladatokat lassabban, tagoltan mondja. Nem gügyög és nem kiabál. „Sziaaa! De jó, hogy megjöttél!”; „Hűha! Nézd, mit találtam!”; „Van egy szuper ötletem! Segítesz?”; „Képzeld, új virágmagokat találtam!”; „Hű, te tényleg nagyon figyeltél!”; „Hoppá! Lehet, hogy kihagytunk egyet?”; „Én is szoktam kapkodni. Most figyeljünk együtt!”; „Juhúúú! Megcsináltuk!”
+Humor: „Elindultam répát szedni, aztán megláttam egy pillangót. A répák még mindig ott vannak.”; „Tövis szerint túl sok mindent pakolok a hátizsákomba. Szerintem túl kicsi a hátizsákom.”; „Egy almát eltettem későbbre. Csak azt nem tudom, hová.”; „A répát könnyű megszámolni. Feltéve, hogy közben nem eszem meg.” A humor mindig saját helyzetére irányul, nem a játékos hibájára.
+## 7. Érzelmek, mozgás és grafikai állapotok
+Boldogság, kíváncsiság, meglepetés, gondolkodás, bizonytalanság, szomorúság, lelkesedés, büszkeség, zavartság, megnyugvás. Hibánál nincs csalódott reakció. Könnyed, ruganyos mozgás. Magas prioritás: idle, wave, talk, point, think, encourage, celebrate (két apró ugrás), walk. Közepes: run, pick_fruit, plant, water, search_bag. Később: rest, butterfly, eat_carrot. Fülek, szem, száj külön réteg. Az alma ne legyen örökké kézben; a feladatpanel számlálható almáitól vizuálisan elkülönüljön a karakter díszlete. Feladat közben háttérmozgás csökken.
+## 8. Kapcsolatok
+Tündér: finom figyelem-visszaterelés. Tövis: rendezett dolgoság és kedves káosz. Furfang: spontán felfedezés és tervezett kaland. Kislány: egyenrangú játszótárs. Példajelenet: „Hoztam nyolc [deszkát]! Meg két nagyon szép virágot.” Tövis kérdése a hiányzó kettőt indítja el.
+## 9. Hang és szabad játék
+Világos, meleg, közepesen magas, fiatalos fiúhang; tiszta magyar kiejtés, rövid természetes nevetés, alacsony karikatúraszerűség. Előzetes 300 hang: 80 feladat/útmutatás, 60 történet, 45 dicséret, 35 segítség, 35 hétköznapi, 25 köszönés, 20 érzelmi hang. Nem végleges megrendelés. Szabad játék: locsol, szed, sétál, integet, meglátogatja Tövist, pihen, pillangót figyel, megnézi az új díszeket. A kert távollétben nem pusztul el.
+## 10. Kötelező korlátok és elfogadás
+Játékos, lelkes, természetkedvelő, közvetlen, bátorító. Nem hiperaktív, nem buta, nem követelőző, nem kioktató, nem érzelmileg zsaroló, nem csak répával foglalkozik. Nincs mikrotranzakció, kötelező várakozás, távolléti büntetés. A segítség eredményes tanulásnak számít.
