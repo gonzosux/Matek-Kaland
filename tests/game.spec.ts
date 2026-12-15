@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test'
 
 async function capture(page: Page, name: string) {
   if (process.env.SCREENSHOTS && test.info().project.name === 'chromium') {
+    await page.evaluate(() => Promise.all(Array.from(document.images).filter(i => i.src).map(i => i.decode())))
     await page.screenshot({ path: `docs/screenshots/${name}.jpg`, quality: 90 })
   }
 }
@@ -15,6 +16,9 @@ test('érintés, segítség, mentés, offline újranyitás és gyakorlás', asyn
   await expect(site).toBeVisible()
   await expect(page.locator('canvas')).toBeVisible()
   await capture(page, 'falu')
+  if (process.env.SCREENSHOTS && test.info().project.name === 'chromium') {
+    await page.screenshot({ path: 'docs/screenshots/tunder.jpg', clip: { x: 0, y: 635, width: 1366, height: 389 }, quality: 94 })
+  }
   await site.tap()
   await expect(page.locator('.boards .count')).toHaveCount(8)
   await capture(page, 'deszkak')
@@ -25,6 +29,7 @@ test('érintés, segítség, mentés, offline újranyitás és gyakorlás', asyn
   await expect(page.locator('.help .count')).toHaveCount(8)
   await choose(8)
   await expect(page.locator('#hint')).toContainText('Ügyes')
+  await capture(page, 'epites')
   await page.reload()
   await expect(page.locator('#words')).toContainText('deszkák')
   await site.tap()
@@ -94,6 +99,7 @@ test('falubeli szereplők és az alapértelmezett építési animáció', async 
   await expect(page.locator('#site')).toBeVisible()
   await page.touchscreen.tap(991, 505)
   await expect(page.locator('#speaker')).toHaveText('Mogyoró')
+  await capture(page, 'mogyoro')
   await page.mouse.click(302, 321)
   await expect(page.locator('#words')).toContainText('házikód')
   await page.locator('#site').tap()

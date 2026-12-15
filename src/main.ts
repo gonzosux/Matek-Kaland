@@ -1,3 +1,4 @@
+import { cast, type Character } from './art'
 import { mission } from './math'
 import { progress } from './save'
 import { start, Village } from './village'
@@ -21,10 +22,14 @@ for (const modal of [task, options]) {
   modal.querySelector('button')!.onclick = () => modal.close()
   modal.setAttribute('aria-labelledby', modal.querySelector('h1')!.id)
 }
-function guideText(title: string, detail: string, rabbit = false) {
+function guideText(title: string, detail: string, who: Character = 'fairy') {
   guide.hidden = false
-  get('speaker').textContent = rabbit ? 'Mogyoró' : 'Szivárványtündér'
-  get<HTMLImageElement>('friend').src = rabbit ? './art/rabbit.webp' : './art/fairy.webp'
+  const actor = cast[who]
+  get('speaker').textContent = actor.name
+  const portrait = get<HTMLImageElement>('friend')
+  portrait.src = who === 'rabbit' ? cast.rabbit.greeting :
+    who === 'fairy' && saved.step === 2 ? cast.fairy.success : actor.image
+  portrait.alt = actor.name
   const line = document.createElement('b')
   line.textContent = title
   get('words').replaceChildren(line, detail)
@@ -32,11 +37,12 @@ function guideText(title: string, detail: string, rabbit = false) {
 
 function village(celebrate = false) {
   get('warning').textContent = saved.warning
+  scene.showConstruction(saved.step, celebrate && !motion.checked)
   site.hidden = saved.step === 2
+  site.classList.toggle('framed', saved.step === 1)
   get('stars').textContent = saved.step === 2 ? '1' : '0'
   go.onclick = begin
   if (saved.step === 2) {
-    scene.showBridge(celebrate && !motion.checked)
     guideText(celebrate ? 'Sikerült! Felépült a híd!' : 'Üdv újra a faluban!',
       celebrate ? 'Egy aranycsillagot kaptál. A nyíllal újra gyakorolhatsz.' : 'A híd már áll. Gyakoroljunk még egy kicsit?')
     go.ariaLabel = 'Gyakorlás'
@@ -49,15 +55,19 @@ function village(celebrate = false) {
   }
 }
 
-function visit(target: 'house' | 'rabbit') {
+const visitors = ['house', 'rabbit', 'girl', 'hedgehog', 'fox'] as const
+function visit(target: typeof visitors[number]) {
   if (target === 'house') guideText('Ez a te házikód!', 'Innen indul az ösvény a patakhoz.')
-  if (target === 'rabbit') guideText('Szia! Mogyoró vagyok.', 'A kosaramban almákat hoztam az építőknek.', true)
+  if (target === 'rabbit') guideText('Szia! Mogyoró vagyok.', 'Almát hoztam az építőknek. Kérsz egyet?', 'rabbit')
+  if (target === 'girl') guideText('Nézd, ott a patak!', 'A két ösvényt a híd köti össze.', 'girl')
+  if (target === 'hedgehog') guideText('Hoztam még deszkákat!', 'Ezeken sétálhatsz át a túlpartra.', 'hedgehog')
+  if (target === 'fox') guideText('Nálam van a térkép!', 'A patak túloldalán áll az almafa.', 'fox')
   go.ariaLabel = 'Vissza a küldetéshez'
   go.onclick = () => village()
 }
 
 const scene = new Village(() => {
-  for (const id of ['house', 'rabbit'] as const) {
+  for (const id of visitors) {
     get(id).hidden = false
     get(id).onclick = () => visit(id)
   }
@@ -73,8 +83,10 @@ function begin() {
 }
 
 function showTask(step: 0 | 1, practice: boolean, variation: number) {
+  task.classList.remove('building')
   const { kind, total, part, answer, choices } = mission(step, variation)
   const boards = kind === 'boards'
+  get<HTMLImageElement>('helper').src = boards ? cast.hedgehog.image : cast.rabbit.image
   const objects = get('objects')
   const formula = get('formula')
   const title = get('title')
@@ -118,6 +130,10 @@ function showTask(step: 0 | 1, practice: boolean, variation: number) {
       if (step === 0) {
         formula.textContent = expression(answer)
         hint.textContent = 'Ügyes vagy! Minden deszka megvan!'
+        if (!practice) {
+          scene.showConstruction(saved.step)
+          task.classList.add('building')
+        }
         nextButton('Tovább', () => showTask(1, practice, practice ? 1 : 0))
       } else {
         task.close()

@@ -39,6 +39,9 @@
     <div id="map">
       <button id="house" aria-label="Házikó" hidden></button>
       <button id="rabbit" aria-label="Mogyoró, a nyuszi" hidden></button>
+      <button id="girl" aria-label="Kislány" hidden></button>
+      <button id="hedgehog" aria-label="Süni" hidden></button>
+      <button id="fox" aria-label="Róka" hidden></button>
     </div>
     <img id="logo" src="./art/logo.webp" alt="MateKaland">
     <div class="hud">
@@ -54,7 +57,7 @@
       <span class="marker round"><svg><use href="#hammer"/></svg></span>
     </button>
     <section id="guide" hidden>
-      <img id="friend" src="./art/fairy.webp" alt="">
+      <img id="friend" src="./art/characters/fairy/point.webp" alt="">
       <div class="paper message">
         <strong class="name purple"><svg><use href="#spark"/></svg><span id="speaker"></span></strong>
         <div id="words" aria-live="polite"></div>
@@ -63,10 +66,11 @@
         </button>
       </div>
     </section>
-    <small>v0.1 · Ideiglenes grafika</small>
+    <small>v0.2 · Látványterv</small>
   </main>
   <dialog id="task" class="paper">
     <button class="close round red" aria-label="Bezárás">×</button>
+    <img id="helper" alt="">
     <h1 class="purple ribbon" id="title"></h1>
     <p id="question"></p>
     <div id="objects" aria-hidden="true"></div>
@@ -79,7 +83,7 @@
     <h1 id="options-title">Beállítások</h1>
     <label><input id="motion" type="checkbox"> Kevesebb mozgás</label>
     <p id="offline">Az offline játékhoz az első betöltéskor internet kell.</p>
-    <p>MateKaland v0.1 · Ideiglenes grafika</p>
+    <p>MateKaland v0.2 · Látványterv</p>
   </dialog>
   <div id="warning" role="alert"></div>
   <aside id="portrait">Fordítsd oldalra a készüléket a játékhoz!</aside>

@@ -35,7 +35,7 @@ body::before {
 canvas { display: block }
 #logo {
   position: absolute;
-  width: 26%;
+  width: 23%;
   left: max(2%, env(safe-area-inset-left));
   top: max(-1%, env(safe-area-inset-top));
   filter: drop-shadow(0 .18rem .12rem #56202d55);
@@ -111,10 +111,10 @@ button:active { scale: .94 }
   --hi: #fff482; --mid: #ffc010; --lo: #ff8500; --rim: #a64e15;
   position: absolute;
   left: 50%;
-  bottom: 34%;
+  bottom: 36%;
   translate: -50%;
-  width: 4.65rem;
-  height: 4.65rem;
+  width: 4rem;
+  height: 4rem;
   outline: .16rem solid #fffadd;
   animation: hover 2.4s ease-in-out infinite;
   filter: drop-shadow(0 .16rem .17rem #742b1d88);
@@ -140,8 +140,8 @@ button:active { scale: .94 }
 }
 #friend {
   position: absolute;
-  left: -1%;
-  width: 26%;
+  left: 0;
+  width: 23%;
   bottom: -7%;
   z-index: 1;
   filter: drop-shadow(0 .15rem .1rem #582a4955) drop-shadow(0 0 .3rem #fffaa5);
@@ -212,20 +212,14 @@ i { display: block; position: relative; margin: auto }
   height: 2.55rem;
   width: 1.7rem;
   border-radius: .27rem;
-  background: repeating-linear-gradient(86deg, transparent 0 .22rem, #bd600943 .25rem .32rem),
-    linear-gradient(90deg, #f19331, #ffca64, #ed8828);
-  border: .11rem solid #964016;
-  box-shadow: inset 0 .12rem #fff7, 0 .1rem #884124;
+  background: url(/art/scenery/board.webp) center / 100% 100% no-repeat;
 }
 .boards .count { background: #fffae3; border: .12rem dashed #ae712c; box-shadow: none }
 .apples i {
-  width: 1.8rem; height: 1.65rem;
-  margin-top: .43rem;
-  border-radius: 46% 46% 57% 57%;
-  border: .1rem solid #a91626;
-  background: radial-gradient(circle at 30% 23%, white 3%, #ff8972 13%, #ff2c32 35%, #ae0924);
+  width: 1.96rem; height: 2.08rem;
+  background: url(/art/scenery/apple.webp) center / contain no-repeat;
+  border-radius: 40%;
 }
-.apples i::before { content: ""; position: absolute; left: 48%; top: -.48rem; width: .84rem; height: .52rem; background: #5da317; border-radius: 85% 0; border-left: .17rem solid #684021 }
 .apples .given { filter: grayscale(1); opacity: .53 }
 .apples .given::after { content: ""; position: absolute; width: 135%; height: .18rem; background: #352932; transform: rotate(-45deg); left: -18%; top: 45% }
 .help .count { outline: .15rem solid #803cbd; outline-offset: .06rem }
@@ -253,7 +247,7 @@ input { width: 1.3rem; height: 1.3rem; margin-right: .4rem }
 }
 @media (max-height: 560px) and (orientation: landscape) {
   :root { font-size: clamp(11px, 2.7dvh, 15px) }
-  #friend { width: 23% }
+  #friend { width: 21% }
   .message { padding-left: 2rem }
   #guide { bottom: 6% }
   #task { padding-block: 1.25rem }
@@ -265,4 +259,39 @@ input { width: 1.3rem; height: 1.3rem; margin-right: .4rem }
 /* Align touch targets with the 1448 × 1086 scene, including on wider displays. */
 #map button { position: absolute; z-index: 1; border-radius: 30% }
 #house { left: 8%; top: 18%; width: 28%; height: 27% }
-#rabbit { left: 66%; top: 41%; width: 14%; height: 17% }
+#rabbit { left: 66%; top: 40%; width: 12%; height: 18% }
+#girl { left: 15%; top: 38%; width: 10%; height: 19% }
+#hedgehog { left: 25.5%; top: 48%; width: 11%; height: 13% }
+#fox { left: 80%; top: 39%; width: 8%; height: 15% }
+#friend { max-height: 34dvh; object-fit: contain; object-position: right bottom }
+#helper {
+  position: absolute;
+  width: 22%;
+  height: 27%;
+  object-fit: contain;
+  bottom: -3%;
+  left: -8%;
+  filter: drop-shadow(0 .14rem .12rem #56202d55);
+}
+.building #helper { height: 130%; width: 23%; left: -12% }
+.building #answers { grid-area: 1 / 2 / 3 / 3; padding-right: 1rem }
+.building #hint, .building #formula { margin: 0 }
+.building #formula { font-size: 1.55rem }
+@media (max-height: 560px) and (orientation: landscape) {
+  #helper { left: -10%; width: 21% }
+  .building #hint { font-size: .88rem }
+}
+body:has(.building[open]) :is(#guide, #site) { visibility: hidden }
+#task.building[open] {
+  inset: auto 0 max(5%, env(safe-area-inset-bottom));
+  width: min(81vw, 35rem);
+  margin: 0 auto;
+  padding: .8rem 1rem .9rem 2rem;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+}
+.building::backdrop { background: transparent; backdrop-filter: none }
+.building :is(#question,#objects,#title) { display:none }
+.framed .target { display: none }
+.framed .marker { bottom: 47% }
