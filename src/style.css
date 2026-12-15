@@ -17,8 +17,10 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: url(/art/valley.webp) center / cover;
-  filter: brightness(.55) blur(14px);
+  background: linear-gradient(#162f3580, #132734ad), url(/art/valley.webp) center / cover;
+}
+@media (min-aspect-ratio: 4/3) and (max-aspect-ratio: 39/25) {
+  body::before { display: none }
 }
 [hidden] { display: none !important }
 #world {
@@ -128,6 +130,7 @@ button:active { scale: .94 }
 }
 @keyframes hover { 50% { transform: translateY(-.33rem) } }
 .still * { animation: none !important }
+body:has(dialog[open]) #world * { animation-play-state: paused }
 #guide {
   position: absolute;
   bottom: max(5%, env(safe-area-inset-bottom));
@@ -190,7 +193,7 @@ small {
   padding: .05rem .45rem;
 }
 dialog { text-align: center; padding: 1.6rem; width: min(34rem, 90vw); max-height: 96dvh; overflow: visible }
-dialog::backdrop { background: #210f4a8f; backdrop-filter: blur(4px) }
+dialog::backdrop { background: #210f4aa6 }
 .close { position: absolute; right: -.65rem; top: -.75rem; width: 2.5rem; height: 2.5rem; font: bold 2rem/1 Arial }
 h1 { margin: 0; color: var(--plum); font-size: 1.45rem }
 .ribbon { margin: -2.95rem auto .9rem; width: fit-content; padding: .34rem 1.5rem .48rem; border-radius: .85rem }
@@ -240,6 +243,7 @@ input { width: 1.3rem; height: 1.3rem; margin-right: .4rem }
 #portrait { display: none }
 @media (orientation: portrait) {
   #portrait, dialog[open]::after {
+    z-index: 3;
     content: "Fordítsd oldalra a készüléket a játékhoz!";
     position: fixed; inset: 0; display: grid; place-items: center;
     background: #422062; color: white; text-align: center; padding: 10vw; font-size: 6vw;
@@ -274,7 +278,7 @@ input { width: 1.3rem; height: 1.3rem; margin-right: .4rem }
   filter: drop-shadow(0 .14rem .12rem #56202d55);
 }
 .building #helper { height: 130%; width: 23%; left: -12% }
-.building #answers { grid-area: 1 / 2 / 3 / 3; padding-right: 1rem }
+.building #answers { grid-area: 1 / 2 / 3 / 3; padding-right: max(1.5rem, 40px) }
 .building #hint, .building #formula { margin: 0 }
 .building #formula { font-size: 1.55rem }
 @media (max-height: 560px) and (orientation: landscape) {

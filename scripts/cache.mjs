@@ -9,7 +9,12 @@ const files = readdirSync('dist', { recursive: true, withFileTypes: true })
 
 const worker = readFileSync('scripts/worker.js', 'utf8')
 const hash = createHash('sha256').update(worker)
-for (const file of files) hash.update(file).update(readFileSync('dist/' + file))
+const integrity = {}
+for (const file of files) {
+  const contents = readFileSync('dist/' + file)
+  hash.update(file).update(contents)
+  integrity[file] = 'sha256-' + createHash('sha256').update(contents).digest('base64')
+}
 const version = hash.digest('hex').slice(0, 16)
 writeFileSync('dist/sw.js',
-  `const version = '${version}'\nconst files = ${JSON.stringify(files)}\n${worker}`)
+  `const version = '${version}'\nconst integrity = ${JSON.stringify(integrity)}\n${worker}`)

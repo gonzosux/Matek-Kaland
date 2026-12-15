@@ -57,15 +57,22 @@ export class Village extends Phaser.Scene {
     this.place('flowers', 477, 1138, 310)
     this.place('canopy', 92, 175, 754)
     this.place('canopy', 1381, 150, 677).setFlipX(true)
+    // Buttons live in the DOM. Keep the last frame until the scene changes.
+    this.game.events.on(Phaser.Core.Events.POST_RENDER, () => {
+      if (!this.tweens.getTweens().length) this.game.loop.sleep()
+    })
+    const redraw = () => this.game.loop.wake()
+    this.game.events.on(Phaser.Core.Events.RESUME, redraw)
+    this.game.canvas.addEventListener('contextrestored', redraw)
     this.onReady()
   }
 
   showConstruction(step: Step, celebrate = false) {
     this.banks.setVisible(step === 0)
     this.frame.setVisible(step === 1)
-    if (step !== 2 || this.bridge.visible) return
-    this.bridge.setVisible(true)
-    if (celebrate) {
+    const justBuilt = step === 2 && !this.bridge.visible
+    this.bridge.setVisible(step === 2)
+    if (justBuilt && celebrate) {
       this.tweens.add({ targets: this.bridge, y: { from: 522, to: 624 }, duration: 600, ease: 'Bounce.Out' })
       for (let i = 0; i < 24; i++) {
         const angle = Math.PI * 2 * i / 24
@@ -77,12 +84,14 @@ export class Village extends Phaser.Scene {
         })
       }
     }
+    this.game.loop.wake()
   }
 }
 
 export function start(scene: Village) {
   new Phaser.Game({
     type: Phaser.CANVAS, width: 1448, height: 1086, parent: 'map',
+    loader: { imageLoadType: 'HTMLImageElement' },
     scene, input: { mouse: false, touch: false, keyboard: false }, audio: { noAudio: true }, banner: false, fps: { target: 30, forceSetTimeOut: true },
   })
 }
