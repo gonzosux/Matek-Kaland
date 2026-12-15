@@ -8,7 +8,7 @@ Barna haj, sárga bojtos sapka, narancsvörös kabát, kék farmer, barna bakanc
 ## 3. Személyiség és fejlődés
 Kíváncsi, kreatív, bátor, segítőkész, kalandvágyó, együttérző, kitartó, nyitott. Néha bizonytalan, türelmetlen, téved, segítségre szorul vagy elragadja a lelkesedés. A játékosra nem erőltetünk érzelmeket vagy személyiséget. Nem varázslónak született: tanulásával alakítja a világot. Nem sír hibás válasz miatt; nem szégyenkezik és nem minősíti magát.
 ## 4. Világbeli szerep és küldetések
-Nyitány: erdei ösvény, szivárványfény, Szivárvány tündér üdvözlése, Varázsvölgy és köd bemutatása, saját házikó, Tövis, Mogyoró, Furfang, első hídépítés. Rövid, átugorható, újranézhető. A köd nem gonosz és nincs határidő.
+Nyitány: erdei ösvény, szivárványfény, Szivárványtündér üdvözlése, Varázsvölgy és köd bemutatása, saját házikó, Tövis, Mogyoró, Furfang, első hídépítés. Rövid, átugorható, újranézhető. A köd nem gonosz és nincs határidő.
 Saját otthon: 1. Kis kalandor otthona (ház, ösvény, virágágyás); 2. Barátságos otthon (kerítés, postaláda, pad); 3. Mesebeli házikó (tető, ablak, bútor); 4. Varázslatos birtok (szökőkút, fák, lámpás); 5. Álombirodalom (bővített kert, díszek, építőhely). A régebbi stílus megmarad választhatónak.
 Történeti mérföldkövek: kis kalandor → segítő kéz (híd) → természet barátja (kert) → ügyes felfedező (térkép) → mesterépítő (otthon) → rejtélyek megfejtője → varázsvölgy őrzője. A történet vége után is szabad játék.
 ## 5. Pedagógiai és játékmechanikai szerep
