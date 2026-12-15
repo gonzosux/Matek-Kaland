@@ -1,6 +1,6 @@
 # MateKaland – egységes karakterbiblia
 **Verzió:** 1.1, teljes karakterbibliák | **Dátum:** 2026-12-15
-Mind az öt karakter és kreatív irány projektgazdai jóváhagyást kapott. Mind az öt biblia rendelkezésre áll: Szivárványtündér teljes, eredeti jóváhagyott szövegét a projektgazda átadta, az korábbi rekonstrukciót felváltotta. Ez a kötet a közös szabályok és az öt részletes fájl belépőpontja, nem kész játékfunkciók listája.
+Mind az öt karakter és kreatív irány projektgazdai jóváhagyást kapott. Mind az öt biblia rendelkezésre áll: Szivárványtündér teljes, eredeti jóváhagyott szövegét a projektgazda átadta, a korábbi rekonstrukciót felváltotta. Ez a kötet a közös szabályok és az öt részletes fájl belépőpontja, nem kész játékfunkciók listája.
 
 ## Szereplők
 | ID | Név | Egyedi szerep | Fő érték | Részletes biblia |
