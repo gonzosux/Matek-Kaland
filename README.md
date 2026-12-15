@@ -16,4 +16,4 @@ Magyar nyelvű, mesés matematikai kalandjáték második osztályos gyerekeknek
 - [Technikai terv](docs/TECHNICAL_DESIGN.md)
 - [Első Codex feladat](docs/CODEX_FIRST_TASK.md)
 
-A jóváhagyott második logó a vizuális etalon; az eredeti képfájl még hozzáadandó. A repó nyilvános: személyes gyermekadatokat, API-kulcsokat vagy tisztázatlan licencű anyagokat nem tárolunk benne. A projekt megnevezése mindig MateKaland (nagy K). A licenc és a terjesztés végleges feltételei még eldöntendők.
+A jóváhagyott második logó grafikai része a vizuális etalon: [approved-branding.png](assets/concepts/approved-branding.png). A dokumentációs alsó rész levágva. A repó nyilvános: személyes gyermekadatokat, API-kulcsokat vagy tisztázatlan licencű anyagokat nem tárolunk benne. A projekt megnevezése mindig MateKaland (nagy K). A licenc és a terjesztés végleges feltételei még eldöntendők.
