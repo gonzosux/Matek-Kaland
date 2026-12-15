@@ -3,8 +3,8 @@ Ez a dokumentum javasolt ütemezés. A verziók nem határidők; a meglévő ROA
 
 ## A. Dokumentációs átadás
 - [x] Öt karakter kreatív iránya és nevei jóváhagyva (avatár neve választható).
-- [x] Egységes részletes fájlok és közös kánon; a tündér szövege rekonstruált.
-- [ ] Szivárvány tündér eredeti, teljes jóváhagyott bibliájának visszaállítása és összevetése.
+- [x] Egységes részletes fájlok és közös kánon.
+- [x] Szivárványtündér eredeti, teljes jóváhagyott bibliájának visszaállítása a projektgazda által átadott szövegből.
 - [x] Fejlesztői szerződés, animációs irány, kezdeti dialógusmag.
 - [ ] Dokumentáció review, merge, technikai ág szinkronizálása; a régi storyboard névlistájának és README/AGENTS/TASKS/ROADMAP hivatkozásainak frissítése.
 
@@ -23,7 +23,8 @@ P0: meglévő ID-k egységesítése, új magyar nevek, párbeszéd-adatmodell é
 - [ ] Mogyoró első virágágyása, egyszerű összeadás és tárgymozgatás.
 - [ ] Furfang első térképrészlete, egyetlen új ösvény és köd-feloldás.
 - [ ] Világváltozások tartós mentése, gyakorlás nem duplikál jutalmat.
-- [ ] Később ház, csodakert, műhely fejlődése, találmányok; választható régi stílus.
+- [ ] Később ház, csodakert, műhely és Szivárványliget fejlődése, találmányok; választható régi stílus.
+- [ ] Hét szín és történeti mérföldkövek összerendelése a GDD-ben; tartós, nem elkölthető színfelébresztés és a hét szín egyesülésének történeti eseménye.
 
 ## E. Matematikai tartalom
 - [ ] Másodikos tananyag pedagógiai ellenőrzése; 20-as majd 100-as számkör, szorzás/elosztás szemléltetése.
@@ -31,7 +32,7 @@ P0: meglévő ID-k egységesítése, új magyar nevek, párbeszéd-adatmodell é
 - [ ] Szülői beállítások, nincs rangsor vagy időnyomás; gyermekteszt.
 
 ## F. Hang és vizuális gyártás
-- [ ] Karakterenként 3–5 hangpróba, jog és költségjóváhagyás.
+- [ ] Karakterenként 3–5 hangpróba, jog és költségjóváhagyás; a tündér tíz érzelmi hangváltozatának későbbi lefedése, öt jellegzetes hanghatás.
 - [ ] Feladat- és küldetésgráf után végleges magyar szövegkönyv.
 - [ ] Kötegelt generáló eszköz dry-run, költségplafon, szakaszos mentés, újragenerálás, kézi QA.
 - [ ] Jóváhagyott mesterképek, animációk, fájl- és licencjegyzék, eszközprofilozás.
