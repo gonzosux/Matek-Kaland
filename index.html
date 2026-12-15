@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#60358d">
+  <title>MateKaland – A varázshíd</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold" x2="0" y2="1">
+        <stop stop-color="#fffab4"/><stop offset=".38" stop-color="#ffeb33"/><stop offset="1" stop-color="#ff9200"/>
+      </linearGradient>
+      <symbol id="star" viewBox="0 0 64 64">
+        <path d="M29 5Q32 0 35 5L43 21L59 23Q64 24 61 29L49 41L52 57Q52 62 47 60L32 52L17 60Q12 62 12 57L15 41L3 29Q0 24 5 23L21 21Z" fill="url(#gold)" stroke="#ae4f0e" stroke-width="3"/>
+        <path d="M9 27L24 25L32 9" fill="none" stroke="#fffde1" stroke-width="4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="spark" viewBox="0 0 40 40">
+        <path d="M20 0Q23 18 40 20Q23 23 20 40Q17 23 0 20Q17 17 20 0" fill="#fffde0"/>
+      </symbol>
+      <symbol id="hammer" viewBox="0 0 80 80">
+        <g transform="rotate(39 40 40)" stroke="#642c21" stroke-width="3" stroke-linejoin="round">
+          <rect x="32" y="24" width="16" height="54" rx="6" fill="#cd5d20"/>
+          <path d="M37 68V32" stroke="#ffba49" stroke-width="5" stroke-linecap="round"/>
+          <path fill="#9094cc" d="M15 10H51Q68 10 76 32L59 26L49 34H15Z"/>
+          <rect x="7" y="6" width="15" height="32" rx="4" fill="#b9defa"/>
+          <path d="M12 30V12H17M28 15H49Q58 15 62 19" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <path d="M28 28H46L54 23" fill="none" stroke="#605491" stroke-width="5"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <main id="world" aria-label="Varázsvölgy">
+    <div id="map">
+      <button id="house" aria-label="Házikó" hidden></button>
+      <button id="rabbit" aria-label="Mogyoró, a nyuszi" hidden></button>
+      <button id="girl" aria-label="Kislány" hidden></button>
+      <button id="hedgehog" aria-label="Süni" hidden></button>
+      <button id="fox" aria-label="Róka" hidden></button>
+    </div>
+    <img id="logo" src="./art/logo.webp" alt="MateKaland">
+    <div class="hud">
+      <div class="score"><svg aria-hidden="true"><use href="#star"/></svg><span id="stars" aria-live="polite">0</span></div>
+      <button class="round purple" id="settings" aria-label="Beállítások">
+        <svg viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="4" aria-hidden="true">
+          <circle cx="16" cy="16" r="8"/><path stroke-linecap="round" d="M16 4v3m0 18v3M4 16h3m18 0h3M7 7l2.5 2.5m13 13L25 25M7 25l2.5-2.5m13-13L25 7"/>
+        </svg>
+      </button>
+    </div>
+    <button id="site" aria-label="Hídépítés" hidden>
+      <span class="target"></span>
+      <span class="marker round"><svg><use href="#hammer"/></svg></span>
+    </button>
+    <section id="guide" hidden>
+      <img id="friend" src="./art/characters/fairy/point.webp" alt="">
+      <div class="paper message">
+        <strong class="name purple"><svg><use href="#spark"/></svg><span id="speaker"></span></strong>
+        <div id="words" aria-live="polite"></div>
+        <button id="go" class="green round" aria-label="Kezdés">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 24H36M24 11L37 24L24 37" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/></svg>
+        </button>
+      </div>
+    </section>
+    <small>v0.2 · Látványterv</small>
+  </main>
+  <dialog id="task" class="paper">
+    <button class="close round red" aria-label="Bezárás">×</button>
+    <img id="helper" alt="">
+    <h1 class="purple ribbon" id="title"></h1>
+    <p id="question"></p>
+    <div id="objects" aria-hidden="true"></div>
+    <div id="formula"></div>
+    <div id="answers"></div>
+    <div id="hint" role="status"></div>
+  </dialog>
+  <dialog id="options" class="paper">
+    <button class="close round red" aria-label="Bezárás">×</button>
+    <h1 id="options-title">Beállítások</h1>
+    <label><input id="motion" type="checkbox"> Kevesebb mozgás</label>
+    <p id="offline">Az offline játékhoz az első betöltéskor internet kell.</p>
+    <p>MateKaland v0.2 · Látványterv</p>
+  </dialog>
+  <div id="warning" role="alert"></div>
+  <aside id="portrait">Fordítsd oldalra a készüléket a játékhoz!</aside>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

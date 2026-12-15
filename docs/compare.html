@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<title>MateKaland – Karakterek összehasonlítása</title>
+<style>
+* { box-sizing: border-box }
+body { margin: auto; width: 1160px; background: #fcf6e8; font: 18px system-ui; color: #472b27; padding: 28px }
+h1 { margin: 0; color: #592851; font-size: 32px }
+p { margin: 6px 0 24px }
+header, section { display: grid; grid-template-columns: 380px 270px 1fr; gap: 12px }
+header { font-weight: 700; color: #744736; text-align: center }
+section { margin-top: 12px; background: #fff; padding: 10px 0; border-radius: 20px; box-shadow: 0 2px 6px #54271122 }
+a, div { display: flex; align-items: center; justify-content: center; position: relative; gap: 12px }
+a img { width: 350px; border-radius: 12px }
+mark { position: absolute; background: transparent; border: 2px solid #ae246a; border-radius: 6px }
+.detail { background: #f7eedc; border-radius: 12px; overflow: hidden }
+.detail div { background-repeat: no-repeat }
+.scene { margin-right: 10px; border-radius: 12px; background: linear-gradient(160deg, #224947, #357776); padding-bottom: 35px }
+.scene img { height: 205px; max-width: 46%; object-fit: contain; filter: drop-shadow(0 3px 4px #102f34a6) }
+strong { position: absolute; bottom: 12px; color: #fff9d1 }
+</style>
+<h1>MateKaland · Szereplők a hídépítésnél</h1>
+<p>v0.2   ·   A keret a középen kiemelt pózt mutatja. A játékbeli grafikák jóváhagyásra várnak.</p>
+<header><span>Jóváhagyott karakterlap</span><span>Eredeti részlet</span><span>Játékbeli alakok sötét háttéren</span></header>
+<script>
+for (const [id, name, x, y, width, height, ...poses] of [
+  ['fairy', 'Szivárványtündér', 906,728,245,280,'point','clap'],
+  ['rabbit', 'Mogyoró', 39,577,212,239,'apples','wave'],
+  ['girl', 'Kislány',414,671,246,349,'point'],
+  ['hedgehog', 'Süni',18,753,281,243,'carry'],
+  ['fox', 'Róka',406,116,215,312,'side'],
+]) {
+  const file = '../assets/characters/reference-sheets/' + id + '-character-sheet.png'
+  const scale = 350 / 1448
+  const zoom = Math.min(256 / width, 249 / height)
+  const section = document.createElement('section')
+  section.innerHTML = `
+    <a href="${file}"><img src="${file}" alt="${name}">
+      <mark style="left:${15+x*scale}px;top:${y*scale}px;width:${width*scale}px;height:${height*scale}px"></mark></a>
+    <div class="detail"><div style="width:${width*zoom}px;height:${height*zoom}px;
+      background-image:url(${file});background-size:${1448*zoom}px auto;background-position:${-x*zoom}px ${-y*zoom}px"></div></div>
+    <div class="scene">${poses.map(pose => `<img alt="${name}" src="../public/art/characters/${id}/${pose}.webp">`).join('')}
+      <strong>${name}</strong></div>`
+  document.body.append(section)
+}
+</script>
+</html>
