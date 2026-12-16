@@ -1,6 +1,6 @@
 # Történet, karakterek, első küldetések
 
-A nevek és dialógusok alább javaslatok, még jóváhagyandók; a karakterek külseje a jóváhagyott logóból következik. Ne használjunk valós gyereknevet a nyilvános forrásban.
+A nevek és dialógusok alább javaslatok, még jóváhagyandók; a karakterek külsejét az [öt jóváhagyott karakterlap](../assets/characters/reference-sheets/) rögzíti. Ne használjunk valós gyereknevet a nyilvános forrásban.
 
 ## Alaphelyzet
 Egy kislány a Varázsvölgybe érkezik. Régen a falusiak közös építkezése tartotta távol a varázsködöt; most a köd újra ellepi az utakat. A tündér megmutatja, hogy a számok és a logika segítenek rendbe hozni a tájat. Nincs félelmetes gonosz, fenyegetés vagy határidő. A falubeliek segítenek egymásnak.

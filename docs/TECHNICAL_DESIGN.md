@@ -4,7 +4,9 @@
 Phaser 3 + TypeScript + Vite, minimális függőség, rögzített verziók és lockfile. A választott verziókat a Codex ellenőrizze a cél Safari támogatásával. Statikus PWA GitHub Pages alá, relatív vagy helyes /Matek-Kaland/ base útvonalakkal. Nincs backend, fiók vagy fizetős API futásidőben.
 
 ## Szerkezet (javaslat)
-src/game/scenes (boot, village, mission), src/game/entities, src/game/systems (build, quests, inventory, audio), src/math (generator, validator, hints), src/storage (schema, migrations), src/ui (Hungarian UI), src/content (quest/asset manifests), public/assets, tests, .github/workflows. A forrásreferenciák az assets mappában maradnak; csak a játékhoz optimalizált fájlok kerüljenek a buildbe.
+src/game/scenes (boot, village, mission), src/game/entities, src/game/systems (build, quests, inventory, audio), src/math (generator, validator, hints), src/storage (schema, migrations), src/ui (Hungarian UI), src/content (quest/asset manifests), public/art, tests, .github/workflows. A forrásreferenciák az assets mappában maradnak; csak a játékhoz optimalizált fájlok kerüljenek a buildbe.
+
+A v0.2 tényleges felépítését a [vizuális beszámoló](VISUAL_V0_2.md) és a [prototípus leírása](PROTOTYPE.md) tartalmazza.
 
 ## Megjelenítés és input
 Fekvő 4:3 logikai koordinátarendszer, skálázás és safe area, kis képernyőn olvasható UI. Portréban használható elforgatási útmutató, ne igényeljen nem támogatott orientation lockot. Pointer events; koppintás, húzás, pásztázás, később pinch. Legalább 44 CSS px érintési célpont, egér támogatás. Ne legyen hover-függő interakció. A görgetés és zoom tiltása kizárólag a játékvászonra vonatkozzon, ne az egész oldalra.
