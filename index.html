@@ -39,10 +39,10 @@
   <main id="world" aria-label="Varázsvölgy">
     <div id="map">
       <button id="house" aria-label="Házikó" hidden></button>
-      <button id="rabbit" aria-label="Mogyoró, a nyuszi" hidden></button>
-      <button id="girl" aria-label="Kislány" hidden></button>
-      <button id="hedgehog" aria-label="Süni" hidden></button>
-      <button id="fox" aria-label="Róka" hidden></button>
+      <button id="rabbit" aria-label="Mogyoró, a nyuszi" hidden><img alt=""></button>
+      <button id="girl" aria-label="Kislány" hidden><img alt=""></button>
+      <button id="hedgehog" aria-label="Tövis, a süni" hidden><img alt=""></button>
+      <button id="fox" aria-label="Furfang, a róka" hidden><img alt=""></button>
     </div>
     <img id="logo" src="./art/logo.webp" alt="MateKaland">
     <div class="hud">
@@ -62,11 +62,16 @@
       <div class="paper message">
         <strong class="name purple"><svg><use href="#spark"/></svg><span id="speaker"></span></strong>
         <div id="words" aria-live="polite"></div>
-        <button id="go" class="green round" aria-label="Kezdés">
+        <button id="hide" class="round purple" aria-label="Beszélgetés elrejtése">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 15L20 25L30 15" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="go" class="green round">
+          <span>Kezdés</span>
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 24H36M24 11L37 24L24 37" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/></svg>
         </button>
       </div>
     </section>
+    <button id="reopen" class="purple" hidden>Beszélgetés</button>
     <small><span class="version"></span> · Látványterv</small>
   </main>
   <dialog id="task" class="paper">

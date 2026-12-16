@@ -46,5 +46,17 @@
 - [x] Részmentés, korábbi mentési séma, több ablak és offline fájlpótlás ellenőrzése
 - [x] Tiszta telepítés, típusellenőrzés, 8 egységteszt, build és 26 böngészőteszt
 - [x] Kézi Pages-folyamat előkészítése, statikus ellenőrzés és [telepítési útmutató](docs/HTTPS_TEST.md)
-- [ ] Projektgazdai jóváhagyás, kézi kiadás és a HTTPS-cím ellenőrzése
+- [x] Projektgazdai jóváhagyás, kézi kiadás és a HTTPS-cím ellenőrzése
 - [ ] Fizikai iPad Pro 12,9″ (2. gen., iPadOS 17) és Android Chrome próbája, böngészőből és ikonról
+
+## 0.2.2 – vizuális és funkcionális finomhangolás
+
+- [x] A közzétett v0.2.1 azonosítása, a projektgazda sikeres fizikai iPad-próbájának rögzítése
+- [x] Karakterbibliák és GDD áttekintése, állapotfüggő párbeszédek és kellékek
+- [x] Híd három illesztett munkaváltozata és külön előtérpróba, nyolc karakterexport
+- [x] Kézi továbblépés, megszámolható eredmények, visszanyitható párbeszéd
+- [x] Típusellenőrzés, build, 9 egységteszt, 30 böngészőteszt, kétmotoros offline frissítési próba
+- [x] [Képi összehasonlítás, teljesítménymérés és gyártási lista](docs/VISUAL_V0_2_2.md)
+- [ ] Az eredeti híd-PNG bájtpontos archiválása és ellenőrzése a munkaváltozattal
+- [ ] Kreatív jóváhagyás, nagy felbontású portrémesterek, hiányzó pózok
+- [ ] Külön engedély után fizikai v0.2.2 próba iPadOS-en és Androidon

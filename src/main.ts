@@ -1,6 +1,6 @@
 import { version } from '../package.json'
 import { monitorOffline } from './offline'
-import { cast, type Character } from './art'
+import { cast, villagePose, type Character } from './art'
 import { mission } from './math'
 import { key, progress } from './save'
 import { start, Village } from './village'
@@ -25,48 +25,80 @@ for (const modal of [task, options]) {
   modal.querySelector('button')!.onclick = () => modal.close()
   modal.setAttribute('aria-labelledby', modal.querySelector('h1')!.id)
 }
+function toggleGuide(visible: boolean) {
+  guide.hidden = !visible
+  get('reopen').hidden = visible
+  get('logo').classList.toggle('compact', !visible || saved.step === 2)
+}
+get('hide').onclick = () => toggleGuide(false)
+get('reopen').onclick = () => toggleGuide(true)
+
+function navigation(label: string, action: () => void) {
+  go.querySelector('span')!.textContent = label
+  go.classList.toggle('back', action !== begin)
+  go.onclick = action
+}
+
 function guideText(title: string, detail: string, who: Character = 'fairy') {
-  guide.hidden = false
+  toggleGuide(true)
   const actor = cast[who]
   get('speaker').textContent = actor.name
   const portrait = get<HTMLImageElement>('friend')
-  portrait.src = who === 'rabbit' ? cast.rabbit.greeting :
-    who === 'fairy' && saved.step === 2 ? cast.fairy.success : actor.image
+  const src = villagePose(who, saved.step)
+  if (portrait.getAttribute('src') !== src) portrait.src = src
   portrait.alt = actor.name
   const line = document.createElement('b')
   line.textContent = title
   get('words').replaceChildren(line, detail)
 }
 
-function village(celebrate = false) {
+function updateWorld(celebrate = false) {
   get('warning').textContent = saved.warning
   scene.showConstruction(saved.step, celebrate && !motion.checked)
   site.hidden = saved.step === 2
   site.classList.toggle('framed', saved.step === 1)
   get('stars').textContent = saved.step === 2 ? '1' : '0'
-  go.onclick = begin
+  for (const id of visitors) {
+    if (id !== 'house') {
+      const img = get(id).querySelector('img')!
+      const src = villagePose(id, saved.step)
+      if (img.getAttribute('src') !== src) img.src = src
+    }
+  }
+}
+
+function village(celebrate = false) {
+  updateWorld()
   if (saved.step === 2) {
     guideText(celebrate ? 'Sikerült! Felépült a híd!' : 'Üdv újra a faluban!',
-      celebrate ? 'Egy aranycsillagot kaptál. A nyíllal újra gyakorolhatsz.' : 'A híd már áll. Gyakoroljunk még egy kicsit?')
-    go.ariaLabel = 'Gyakorlás'
+      celebrate ? 'Egy aranycsillagot kaptál. Gyakoroljunk még?' : 'A híd már áll. Gyakoroljunk még egy kicsit?')
+    navigation('Gyakorlás', begin)
   } else if (saved.step === 1) {
     guideText('A deszkák már megvannak!', 'Segíts Mogyorónak megszámolni az almákat!')
-    go.ariaLabel = 'Folytatás'
+    navigation('Folytatás', begin)
   } else {
-    guideText('Építsünk hidat a patak fölé!', 'Koppints a kalapácsra, és segíts nekem!')
-    go.ariaLabel = 'Kezdés'
+    guideText('Építsünk hidat a patak fölé!', 'Koppints a kalapácsra! Együtt biztosan kitaláljuk.')
+    navigation('Kezdés', begin)
   }
 }
 
 const visitors = ['house', 'rabbit', 'girl', 'hedgehog', 'fox'] as const
 function visit(target: typeof visitors[number]) {
   if (target === 'house') guideText('Ez a te házikód!', 'Innen indul az ösvény a patakhoz.')
-  if (target === 'rabbit') guideText('Szia! Mogyoró vagyok.', 'Almát hoztam az építőknek. Kérsz egyet?', 'rabbit')
-  if (target === 'girl') guideText('Nézd, ott a patak!', 'A két ösvényt a híd köti össze.', 'girl')
-  if (target === 'hedgehog') guideText('Hoztam még deszkákat!', 'Ezeken sétálhatsz át a túlpartra.', 'hedgehog')
-  if (target === 'fox') guideText('Nálam van a térkép!', 'A patak túloldalán áll az almafa.', 'fox')
-  go.ariaLabel = 'Vissza a küldetéshez'
-  go.onclick = () => village()
+  const built = saved.step === 2
+  if (target === 'rabbit') guideText('Sziaaa! De jó, hogy megjöttél!',
+    saved.step === 1 ? 'Almát hoztam az építőknek. Számoljunk együtt!' :
+    built ? 'Juhúúú! Már a hídon is átugrálhatunk!' : 'Innen pont látni a patakot. Nézzük meg együtt!', target)
+  if (target === 'girl') guideText(built ? 'Jaj, de szép lett!' : 'Nézd, ott a patak!',
+    built ? 'Vajon mi lehet a hídon túl?' : 'Vajon hogy jutunk át a túlpartra?', target)
+  if (target === 'hedgehog') {
+    if (built) guideText('Készen is van!', 'Erre már át lehet kelni!', target)
+    else if (saved.step === 1) guideText('Minden deszka megvan.', 'Lépésről lépésre menni szokott a legjobban.', target)
+    else guideText('Hoztam néhány deszkát.', 'Nézzük meg, hány kell még a hídhoz!', target)
+  }
+  if (target === 'fox') guideText('Á, megérkezett a felfedezőtársam!',
+    built ? 'Hová vezet a híd? Nézzük meg közelebbről!' : 'Látod a két ösvényt? Épp a pataknál érnek véget.', target)
+  navigation('Vissza', () => village())
 }
 
 const scene = new Village(() => {
@@ -81,8 +113,8 @@ const scene = new Village(() => {
     saved.refresh()
     get('warning').textContent = saved.warning
     if (saved.step === previous) return
-    task.close()
-    village()
+    if (task.open) task.close()
+    else village()
   }
   window.addEventListener('storage', event => {
     if (event.key === key) syncProgress()
@@ -97,14 +129,15 @@ site.onclick = begin
 function begin() {
   const practice = saved.step === 2
   showTask(saved.step === 1 ? 1 : 0, practice, practice ? 1 : 0)
+  task.returnValue = ''
   task.showModal()
 }
 
 function showTask(step: 0 | 1, practice: boolean, variation: number) {
-  task.classList.remove('building')
+  task.classList.remove('solved')
   const { kind, total, part, answer, choices } = mission(step, variation)
   const boards = kind === 'boards'
-  get<HTMLImageElement>('helper').src = boards ? cast.hedgehog.image : cast.rabbit.image
+  get<HTMLImageElement>('helper').src = boards ? cast.hedgehog.carry : cast.rabbit.apples
   const objects = get('objects')
   const formula = get('formula')
   const title = get('title')
@@ -147,22 +180,28 @@ function showTask(step: 0 | 1, practice: boolean, variation: number) {
       get('warning').textContent = saved.warning
       if (!practice && step === 0 && saved.step === 2) {
         task.close()
-        village()
         return
       }
-      if (step === 0) {
-        formula.textContent = expression(answer)
-        hint.textContent = 'Ügyes vagy! Minden deszka megvan!'
-        if (!practice) {
-          scene.showConstruction(saved.step)
-          task.classList.add('building')
-        }
-        nextButton('Tovább', () => showTask(1, practice, practice ? 1 : 0))
+      if (!practice) updateWorld(step === 1)
+      formula.textContent = expression(answer)
+      task.classList.add('solved')
+      objects.classList.remove('help')
+      if (boards) {
+        for (const board of objects.querySelectorAll('.count')) board.className = 'added'
       } else {
-        task.close()
-        village(!practice)
-        if (practice) guideText('Remekül ment!', 'Ha szeretnéd, újra gyakorolhatsz.')
+        for (const apple of objects.querySelectorAll('.given')) apple.remove()
+        objects.style.setProperty('--columns', String(Math.ceil(answer / 2)))
       }
+      get<HTMLImageElement>('helper').src = boards ? cast.hedgehog.image : cast.rabbit.image
+      get('question').textContent = boards
+        ? `Megvan mind a ${total} deszka!`
+        : `Mogyorónak ${answer} almája maradt!`
+      hint.textContent = boards ? `Ügyes vagy! ${answer} deszkát tettél a helyére.`
+        : `Juhúúú! ${part} almát adtunk az építőknek.`
+      nextButton('Tovább', () => {
+        if (boards) showTask(1, practice, practice ? 1 : 0)
+        else task.close(practice ? 'practice' : 'built')
+      })
     }
     answers.append(button)
   }
@@ -178,7 +217,11 @@ function nextButton(label: string, action: () => void) {
 }
 
 task.addEventListener('close', () => {
-  if (saved.step !== 2) village()
+  if (task.open) return
+  const keepHidden = guide.hidden && !task.returnValue
+  village(task.returnValue === 'built')
+  if (keepHidden) toggleGuide(false)
+  if (task.returnValue === 'practice') guideText('Remekül ment!', 'Ha szeretnéd, újra gyakorolhatsz.')
 })
 
 monitorOffline(get('offline'))

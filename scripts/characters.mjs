@@ -14,6 +14,8 @@ const poses = [
     [[730,764],[767,774],[771,789],[777,796],[778,805],[782,810],[803,812],[812,811],[826,804],[827,794],[833,787],[838,786],[839,798],[840,803],[877,807],[894,805],[896,800],[897,792],[914,763]]],
   ['girl', 'point', [414, 671, 660, 1020],
     [[414,931],[468,976],[470,1012],[480,1015],[510,1015],[513,1012],[514,985],[541,985],[542,1009],[571,1012],[600,1009],[601,996],[602,988],[660,922]]],
+  ['hedgehog', 'idle', [80, 135, 312, 413],
+    [[80,349],[135,384],[155,394],[154,405],[169,408],[189,405],[191,389],[219,388],[220,405],[239,407],[257,405],[258,395],[312,352]]],
   ['hedgehog', 'carry', [18, 753, 299, 996],
     [[18,932],[102,967],[109,985],[114,989],[123,989],[127,985],[128,977],[137,977],[159,968],[175,971],[190,977],[204,990],[213,988],[229,974],[239,954],[299,941]]],
   ['fox', 'side', [406, 116, 621, 428],
@@ -27,6 +29,7 @@ const keep = {
   'fox/side': [[529,348],[543,330],[554,319],[568,309],[584,305],[583,307],[594,307],[606,310],[612,315],[602,320],[611,322],[605,323],[607,326],[601,334],[598,359],[589,372],[553,380]],
 }
 const cut = {
+  'girl/boots': [[469,1001],[473,1006],[491,1010],[509,1009],[516,1005],[516,1018],[460,1018]],
   'rabbit/apples': [[114,775],[127,775],[135,784],[128,785],[122,789],[118,795],[117,803],[110,808]],
   'rabbit/wave': [[774,777],[797,777],[800,786],[790,788],[782,794],[778,803],[772,804]],
   'girl/point': [[514,1001],[517,985],[523,982],[541,985],[541,1006],[537,1009],[517,1009]],
@@ -43,6 +46,19 @@ function inside(path, x, y) {
     b = v
   }
   return hit
+}
+
+const gaps = {
+  'girl/point': [[581,782],[596,750],[582,720],[490,811],[488,829],[456,841],[427,804]],
+  'fairy/point': [[990,740],[973,757],[1071,754],[1086,780],[1079,816]],
+  'fairy/clap': [[1241,732],[1311,740],[1332,763]],
+}
+
+// Restrict translucency to the two wing membranes, away from skin and dress.
+const wings = {
+  point: [[[0,21],[70,58],[112,96],[76,111],[64,150],[0,149]]],
+  clap: [[[0,29],[68,70],[106,95],[78,133],[0,179]],
+         [[159,89],[205,51],[205,188],[188,184],[154,123]]],
 }
 
 for (const [id, pose, [left, top, right, bottom], edge] of poses) {
@@ -69,12 +85,12 @@ for (const [id, pose, [left, top, right, bottom], edge] of poses) {
     }
     const [r, g, b] = pixels.subarray(4*i, 4*i+3)
     if (inside(keep[id + '/' + pose], x, y)) continue
-    if (inside(cut[id + '/' + pose], x, y)) {
+    if (inside(cut[id + '/' + pose], x, y) || (id === 'girl' && inside(cut['girl/boots'], x, y))) {
       mask[i] = 1
       continue
     }
     const pale = id === 'fairy' || id === 'girl'
-    paper[i] = pale ? r > 225 && g > 213 && b > 195 && r >= g && r-b < 42
+    paper[i] = pale ? r > 225 && g > 213 && b > 195 && r + 9 >= g && r-b < 42 && g-b < 36
                     : r > 223 && g > 186 && b > 139 && r-b < 105
   }
 
@@ -97,7 +113,11 @@ for (const [id, pose, [left, top, right, bottom], edge] of poses) {
     if (paper[i] && !mask[i] && (i < width || i >= size-width || !(i%width) ||
         !((i+1)%width) || neighbors(i).some(n => mask[n] === 1))) fill(i, 1, n => paper[n])
   }
-  if (id === 'girl') fill((778-top)*width + 573-left, 1, n => paper[n])
+  // Enclosed paper between locks of hair, the raised arm and the collar.
+  for (const [x,y] of gaps[id + '/' + pose] ?? []) {
+    const i = (y-top)*width + x-left
+    if (paper[i] && !mask[i]) fill(i, 1, n => paper[n])
+  }
   let figure = []
   for (let i = 0; i < size; i++) {
     if (mask[i]) continue
@@ -105,7 +125,33 @@ for (const [id, pose, [left, top, right, bottom], edge] of poses) {
     if (group.length > figure.length) figure = group
   }
   for (let i = 0; i < size; i++) pixels[4*i+3] = 0
-  for (const i of figure) pixels[4*i+3] = 255
+  // Recover coverage from the paper mixed into the outer two pixels.
+  // Leave the native texture and all interior highlights untouched.
+  const matte = id === 'girl' || id === 'fairy' ? [255,254,250] : [255,234,201]
+  const ink = i => Math.max(...matte.map((c,k) => c - pixels[i*4+k]))
+  for (const i of figure) {
+    const x = i%width, y = Math.floor(i/width)
+    let alpha = 1
+    const near = neighbors(i).filter(n => n >= 0 && n < size)
+    if (near.some(n => mask[n] === 1 || neighbors(n).some(j => mask[j] === 1))) {
+      const contrast = Math.max(100, ...near.filter(n => mask[n] === 2).map(ink))
+      alpha = Math.min(1, Math.max(0, ink(i)/contrast))
+      if (alpha < .13) alpha = 0
+      if (alpha > 0 && alpha < 1) {
+        matte.forEach((c,k) => {
+          const value = c + (pixels[4*i+k]-c)/alpha
+          pixels[4*i+k] = Math.max(0, Math.min(255, Math.round(value)))
+        })
+      }
+    }
+    if (id === 'fairy' && wings[pose].some(path => inside(path, x, y))) {
+      const [r,g,b] = pixels.subarray(4*i,4*i+3)
+      if (g > 175 && b > 155 && r-g < 20) {
+        alpha *= 1 - .34 * Math.min(1,(g-175)/25,(b-155)/25,(20-r+g)/12,(255-r)/15)
+      }
+    }
+    pixels[i*4+3] = Math.round(255*alpha)
+  }
   const dir = 'public/art/characters/' + id
   mkdirSync(dir, { recursive: true })
   execFileSync('convert', ['-size', width+'x'+height, '-depth','8', 'rgba:-',
