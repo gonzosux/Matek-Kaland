@@ -129,7 +129,11 @@ button:active { scale: .94 }
   border-top: .86rem solid #fffadd;
 }
 @keyframes hover { 50% { transform: translateY(-.33rem) } }
-.still * { animation: none !important }
+.still * { animation: none !important; transition: none !important }
+button { transition: scale .12s, filter .12s }
+button:active { filter: brightness(1.09) }
+@keyframes enter { from { opacity: .4; translate: 0 .35rem } }
+dialog[open], #guide, #reopen { animation: enter .18s ease-out }
 body:has(dialog[open]) #world * { animation-play-state: paused }
 #guide {
   position: absolute;
@@ -147,7 +151,7 @@ body:has(dialog[open]) #world * { animation-play-state: paused }
   width: 23%;
   bottom: -7%;
   z-index: 1;
-  filter: drop-shadow(0 .15rem .1rem #582a4955) drop-shadow(0 0 .3rem #fffaa5);
+  filter: drop-shadow(.06rem .14rem .09rem #582a4955);
   animation: hover 3.6s ease-in-out infinite;
 }
 .paper {
@@ -181,7 +185,23 @@ body:has(dialog[open]) #world * { animation-play-state: paused }
 .name svg { width: 1.05rem; height: 1.05rem }
 #words { font-size: .88rem; font-weight: 600 }
 #words b { display: block; font-size: 1.17rem; margin-bottom: .15rem; color: #562668; font-weight: 850 }
-#go { margin-left: auto; flex: none; pointer-events: auto }
+#go {
+  margin-left: auto; flex: none; pointer-events: auto;
+  display: flex; width: auto; height: 2.45rem; border-radius: 2rem;
+  padding: 0 .6rem 0 .8rem; gap: .24rem; font-size: .88rem;
+  color: #233812; text-shadow: 0 .06rem #ffffff88;
+}
+#go svg { width: 1.15rem }
+#go.back { flex-direction: row-reverse }
+#go.back svg { transform: rotate(180deg) }
+#hide { position: absolute; right: -.6rem; top: -1.35rem; width: 2rem; height: 2rem; pointer-events: auto }
+#reopen {
+  position: absolute; bottom: max(6%, env(safe-area-inset-bottom)); right: 4%;
+  padding: .5rem 1rem; border-radius: 2rem; font-size: .88rem;
+}
+#logo { transition: width .2s ease-out }
+#logo.compact { width: 15% }
+body:has(#task[open]) :is(#guide,#reopen,#site) { visibility: hidden }
 small {
   position: absolute;
   bottom: .4%;
@@ -263,11 +283,20 @@ input { width: 1.3rem; height: 1.3rem; margin-right: .4rem }
 /* Align touch targets with the 1448 × 1086 scene, including on wider displays. */
 #map button { position: absolute; z-index: 1; border-radius: 30% }
 #house { left: 8%; top: 18%; width: 28%; height: 27% }
-#rabbit { left: 66%; top: 40%; width: 12%; height: 18% }
-#girl { left: 15%; top: 38%; width: 10%; height: 19% }
-#hedgehog { left: 25.5%; top: 48%; width: 11%; height: 13% }
-#fox { left: 80%; top: 39%; width: 8%; height: 15% }
-#friend { max-height: 34dvh; object-fit: contain; object-position: right bottom }
+/* A single browser resize from native WebP to physical display pixels. */
+#map button img {
+  position: absolute; height: 100%; width: 140%; left: -20%; bottom: 0;
+  object-fit: contain; object-position: center bottom; pointer-events: none; image-rendering: auto;
+}
+#map button:has(img)::before {
+  content: ""; position: absolute; inset: 90% 4% -4% 10%;
+  background: radial-gradient(ellipse, #35180596, #43201260 45%, transparent 72%);
+}
+#rabbit { left: 66%; top: 39.5%; width: 12%; height: 18% }
+#girl { left: 15%; top: 37.5%; width: 10%; height: 19% }
+#hedgehog { left: 24%; top: 46%; width: 11.5%; height: 13% }
+#fox { left: 80%; top: 38%; width: 8%; height: 16% }
+#friend { max-height: min(31dvh, 283px); object-fit: contain; object-position: right bottom }
 #helper {
   position: absolute;
   width: 22%;
@@ -277,25 +306,44 @@ input { width: 1.3rem; height: 1.3rem; margin-right: .4rem }
   left: -8%;
   filter: drop-shadow(0 .14rem .12rem #56202d55);
 }
-.building #helper { height: 130%; width: 23%; left: -12% }
-.building #answers { grid-area: 1 / 2 / 3 / 3; padding-right: max(1.5rem, 40px) }
-.building #hint, .building #formula { margin: 0 }
-.building #formula { font-size: 1.55rem }
 @media (max-height: 560px) and (orientation: landscape) {
-  #helper { left: -10%; width: 21% }
-  .building #hint { font-size: .88rem }
+  #helper { left: -9%; width: 20% }
+  #hide { top: -2.35rem }
+  .message { padding-top: 1.55rem }
 }
-body:has(.building[open]) :is(#guide, #site) { visibility: hidden }
-#task.building[open] {
-  inset: auto 0 max(5%, env(safe-area-inset-bottom));
-  width: min(81vw, 35rem);
-  margin: 0 auto;
-  padding: .8rem 1rem .9rem 2rem;
-  display: grid;
-  align-items: center;
-  grid-template-columns: 1fr auto;
-}
-.building::backdrop { background: transparent; backdrop-filter: none }
-.building :is(#question,#objects,#title) { display:none }
+.solved #question { color: #365919 }
+.solved .added { box-shadow: 0 0 0 .09rem #ffef85, 0 0 .45rem #ffad00 }
+.solved :is(.added, .apples i, #formula) { animation: success .38s ease-out }
+@keyframes success { from { scale: .8; opacity: .5 } 60% { scale: 1.07 } }
 .framed .target { display: none }
 .framed .marker { bottom: 47% }
+
+/* Keep construction in sight while the child inspects the solution. */
+#task.solved[open] {
+  inset: auto 0 max(2.5%, env(safe-area-inset-bottom));
+  width: min(91vw, 44rem);
+  margin: 0 auto;
+  padding: .65rem 2rem .75rem 3.2rem;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-areas: "question formula" "objects hint" "objects answers";
+  column-gap: .6rem;
+}
+.solved::backdrop { background: linear-gradient(transparent 62%, #23063980) }
+.solved #title { position: absolute; clip-path: inset(50%); margin: 0 }
+.solved #question { grid-area: question; margin: .2rem 0 }
+.solved #objects { grid-area: objects; font-size: .79rem; width: 24em; padding: .48em; gap: .32em }
+.solved #objects.boards i { width: 1.7em; height: 2.45em }
+.solved #objects.apples { grid-template-columns: repeat(var(--columns), 2rem); width: fit-content; gap: .32rem }
+.solved #formula { grid-area: formula; margin: 0; font-size: 1.65rem }
+.solved #answers { grid-area: answers }
+.solved #answers button { height: 2.6rem; color: #233812; text-shadow: 0 .06rem #ffffff88 }
+.solved #hint { grid-area: hint; margin: 0 0 .4rem; font-size: .82rem }
+.solved #helper { left: -4%; height: 106%; width: 14% }
+@media (max-height: 560px) and (orientation: landscape) {
+  #task.solved[open] { inset-block-end: 1%; padding: .45rem 2.6rem .45rem 2rem; width: 94vw }
+  .solved #objects { font-size: min(.79rem, 1.5vw) }
+  .solved #helper { left: -3%; width: 10% }
+  .solved #hint { font-size: 1rem }
+}

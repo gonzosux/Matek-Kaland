@@ -29,7 +29,7 @@ for (const [width, height, dpr] of [[1366, 1024, 2], [1024, 768, 2], [1280, 800,
       await expect(canvas).toHaveAttribute('height', '1086')
       const box = (await canvas.boundingBox())!
       expect(box.width / box.height).toBeCloseTo(4 / 3, 2)
-      await checkTargets(page, '#world button')
+      await checkTargets(page, '#world button:visible')
       async function capture(name: string) {
         if (process.env.DEVICE_SHOTS) {
           await page.screenshot({ path: `${process.env.DEVICE_SHOTS}/${browserName}-${width}-${name}.jpg`, quality: 87 })
@@ -49,12 +49,20 @@ for (const [width, height, dpr] of [[1366, 1024, 2], [1024, 768, 2], [1280, 800,
       await expect(page.locator('#portrait')).toBeVisible()
       await page.setViewportSize({ width, height })
       await page.getByRole('button', { name: '8', exact: true }).tap()
-      await expect(page.locator('.building')).toBeVisible()
+      await expect(page.locator('.solved')).toBeVisible()
       await checkTargets(page, '#task button')
       const next = (await page.locator('#answers .next').boundingBox())!
       const close = (await page.locator('#task .close').boundingBox())!
       expect(next.x + next.width).toBeLessThan(close.x)
       await capture('frame')
+      await page.getByText('Tovább').tap()
+      await page.getByRole('button', { name: '8', exact: true }).tap()
+      await expect(page.locator('#formula')).toHaveText('14 − 6 = 8')
+      await checkTargets(page, '#task button')
+      await expect(page.locator('#objects')).toBeInViewport({ ratio: 1 })
+      await page.getByText('Tovább').tap()
+      await page.locator('#hide').tap()
+      await checkTargets(page, '#world button:visible')
     })
   })
 }

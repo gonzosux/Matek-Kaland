@@ -1,5 +1,7 @@
 # MateKaland – a végleges grafika gyártási listája
 
+Az aktuális [v0.2.2 gyártási lista és mérettáblázat](VISUAL_V0_2_2.md) tartalmazza a híd és a szereplők még szükséges mestereit.
+
 A [logókép](../assets/concepts/approved-branding.png) mellett már mind az [öt jóváhagyott karakterlap](../assets/characters/reference-sheets/) rendelkezésre áll. Ezek 1448 × 1086 képpontos eredeti PNG-k. Az alábbi v0.1 leltár történeti állapot. A [v0.2 leltár](VISUAL_V0_2.md) ismerteti az új rétegeket, szereplőket és a külön jóváhagyásra váró exportokat. A korábbi falu-, völgy-, almás és nyuszis látványtervek és a réteges mesterek még hiányoznak.
 
 ## A v0.1 játékcsomag tartalma

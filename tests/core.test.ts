@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { cast, villagePose } from '../src/art.ts'
 import { mission, puzzle } from '../src/math.ts'
 import { advance, key, progress, unavailable } from '../src/save.ts'
 
@@ -117,4 +118,14 @@ test('temporary read failure prevents blind writes but the next save can recover
   game.complete(1)
   assert.equal(game.warning, '')
   assert.equal(progress(storage).step, 2)
+})
+
+test('A kellékek az építéshez igazodnak, a kész hídnál nincs cipelnivaló', () => {
+  assert.deepEqual(Object.values(cast).map(actor => actor.name).sort(),
+    ['Szivárványtündér', 'Mogyoró', 'Kislány', 'Tövis', 'Furfang'].sort())
+  for (const step of [0,1,2] as const) {
+    assert.equal(villagePose('hedgehog', step), step === 0 ? cast.hedgehog.carry : cast.hedgehog.image)
+    assert.equal(villagePose('rabbit', step), step === 1 ? cast.rabbit.apples : cast.rabbit.image)
+    assert.equal(villagePose('fairy', step), step === 2 ? cast.fairy.success : cast.fairy.image)
+  }
 })

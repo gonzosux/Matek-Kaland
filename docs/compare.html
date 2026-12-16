@@ -20,15 +20,15 @@ mark { position: absolute; background: transparent; border: 2px solid #ae246a; b
 strong { position: absolute; bottom: 12px; color: #fff9d1 }
 </style>
 <h1>MateKaland · Szereplők a hídépítésnél</h1>
-<p>v0.2   ·   A keret a középen kiemelt pózt mutatja. A játékbeli grafikák jóváhagyásra várnak.</p>
+<p>v0.2.2   ·   A keret a középen kiemelt pózt mutatja. A játékbeli grafikák jóváhagyásra várnak.</p>
 <header><span>Jóváhagyott karakterlap</span><span>Eredeti részlet</span><span>Játékbeli alakok sötét háttéren</span></header>
 <script>
 for (const [id, name, x, y, width, height, ...poses] of [
   ['fairy', 'Szivárványtündér', 906,728,245,280,'point','clap'],
   ['rabbit', 'Mogyoró', 39,577,212,239,'apples','wave'],
   ['girl', 'Kislány',414,671,246,349,'point'],
-  ['hedgehog', 'Süni',18,753,281,243,'carry'],
-  ['fox', 'Róka',406,116,215,312,'side'],
+  ['hedgehog', 'Tövis',18,753,281,243,'carry','idle'],
+  ['fox', 'Furfang',406,116,215,312,'side'],
 ]) {
   const file = '../assets/characters/reference-sheets/' + id + '-character-sheet.png'
   const scale = 350 / 1448

@@ -1,10 +1,14 @@
 import Phaser from 'phaser'
-import { cast, scenery } from './art'
+import { scenery } from './art'
 import type { Step } from './save'
+
+// The same registration for posts, frame and finished deck. In scene pixels
+// the walkable centre runs (556,650) – (724,646) – (892,650).
+const crossing = { x: 724, ground: 754, width: 410 }
 
 export class Village extends Phaser.Scene {
   private bridge!: Phaser.GameObjects.Image
-  private banks!: Phaser.GameObjects.Container
+  private banks!: Phaser.GameObjects.Image
   private frame!: Phaser.GameObjects.Image
 
   constructor(private onReady: () => void) {
@@ -15,9 +19,6 @@ export class Village extends Phaser.Scene {
     this.load.image('valley', './art/valley.webp')
     this.load.image('bridge', './art/bridge.webp')
     for (const id of scenery) this.load.image(id, './art/scenery/' + id + '.webp')
-    for (const id of ['girl', 'hedgehog', 'fox', 'rabbit'] as const) {
-      this.load.image(id, cast[id].image)
-    }
   }
 
   // Every placement uses a ground anchor. Preserve the aspect of the source.
@@ -31,6 +32,7 @@ export class Village extends Phaser.Scene {
   }
 
   create() {
+    if ('imageSmoothingQuality' in this.game.context) this.game.context.imageSmoothingQuality = 'high'
     this.add.image(0, 0, 'valley').setOrigin(0)
     this.place('castle', 486, 156, 129)
     this.place('mill', 1028, 217, 115)
@@ -41,17 +43,14 @@ export class Village extends Phaser.Scene {
     this.place('flowers', 25, 621, 239)
     this.place('flowers', 1428, 683, 246).setFlipX(true)
 
-    this.place('girl', 295, 615, 146, 111)
-    this.place('hedgehog', 451, 659, 156, 121)
-    this.place('rabbit', 1043, 626, 164, 119)
-    this.place('fox', 1221, 586, 110, 97)
-
-    this.banks = this.add.container(0, 0, [
-      this.place('post', 561, 698, 84),
-      this.place('post', 887, 698, 84).setFlipX(true),
-    ])
-    this.frame = this.place('frame', 724, 699, 426)
-    this.bridge = this.add.image(724, 624, 'bridge').setDisplaySize(426, 190).setVisible(false)
+    const { x, ground, width } = crossing
+    for (const side of [-1, 1]) {
+      this.add.ellipse(x + side * 148, ground - 137, 60, 11, 0x50260f, .29)
+      this.add.ellipse(x + side * 170, ground - 14, 77, 15, 0x432012, .36)
+    }
+    this.banks = this.place('post', x, ground, width)
+    this.frame = this.place('frame', x, ground, width)
+    this.bridge = this.place('bridge', x, ground, width).setVisible(false)
     this.place('flowers', 90, 1066, 522)
     this.place('flowers', 1388, 1068, 573).setFlipX(true)
     this.place('flowers', 477, 1138, 310)
@@ -73,7 +72,7 @@ export class Village extends Phaser.Scene {
     const justBuilt = step === 2 && !this.bridge.visible
     this.bridge.setVisible(step === 2)
     if (justBuilt && celebrate) {
-      this.tweens.add({ targets: this.bridge, y: { from: 522, to: 624 }, duration: 600, ease: 'Bounce.Out' })
+      this.tweens.add({ targets: this.bridge, y: { from: crossing.ground - 62, to: crossing.ground }, duration: 600, ease: 'Bounce.Out' })
       for (let i = 0; i < 24; i++) {
         const angle = Math.PI * 2 * i / 24
         const spark = this.add.star(724, 624, 5, 6, 15, 0xffde30).setStrokeStyle(3, 0xfffce4)
